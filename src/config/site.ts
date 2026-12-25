@@ -32,8 +32,7 @@ export const site = {
 
   social: {
     facebook: 'https://www.facebook.com/mamahotel.lv/',
-    // TODO(owner): add instagram profile link.
-    instagram: 'https://www.instagram.com/',
+    instagram: 'https://www.instagram.com/mama_hotel/',
   },
 
   booking: {

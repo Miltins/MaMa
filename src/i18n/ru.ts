@@ -51,10 +51,7 @@ export const ru: Dictionary = {
   },
 
   rooms: {
-    title: 'Номера',
     description: 'Семь номеров бутик-отеля MaMa в Майори, Юрмала. Посмотрите каждый номер и забронируйте на Booking.com.',
-    heading: 'Номера',
-    intro: 'Семь номеров, каждый со своим характером. Свободные даты и цены смотрите на Booking.com.',
     name: (id) => id,
     tabTitle: (id) => `Номер ${id}`,
     photoSoon: 'Фото скоро появятся',

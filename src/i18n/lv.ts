@@ -53,10 +53,7 @@ export const lv = {
   },
 
   rooms: {
-    title: 'Numuri',
     description: 'Septiņi viesnīcas MaMa numuri Majoros, Jūrmalā. Aplūkojiet katru numuru un rezervējiet Booking.com.',
-    heading: 'Numuri',
-    intro: 'Septiņi numuri ar atšķirīgu raksturu. Brīvos datumus un cenas skatiet Booking.com.',
     name: (id: string) => id,
     /** Browser tab and search results, where the number alone says too little. */
     tabTitle: (id: string) => `Numurs ${id}`,

@@ -1,0 +1,27 @@
+---
+import type { PhotoFile } from '../lib/photos';
+
+interface Props {
+  photo: PhotoFile | undefined;
+  alt: string;
+  /** How wide the photo is shown, so the browser picks the right file. */
+  sizes?: string;
+  /** Use for the photo at the top of a page. */
+  priority?: boolean;
+  class?: string;
+}
+const { photo, alt, sizes = '(max-width: 800px) 100vw, 50vw', priority = false, class: className } = Astro.props;
+---
+
+{photo && (
+  <img
+    class={className}
+    src={photo.src}
+    srcset={photo.srcset}
+    sizes={photo.srcset && sizes}
+    alt={alt}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+    decoding="async"
+  />
+)}

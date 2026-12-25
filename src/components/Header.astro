@@ -1,0 +1,41 @@
+---
+import BookButton from './BookButton.astro';
+import { getText, localePath, locales, type Locale } from '../i18n';
+import { site } from '../config/site';
+
+interface Props {
+  locale: Locale;
+  path: string;
+}
+const { locale, path } = Astro.props;
+const t = getText(locale);
+const links = [
+  { href: '/rooms/', label: t.nav.rooms },
+  { href: '/events/', label: t.nav.events },
+  { href: '/#legend', label: t.nav.legend },
+  { href: '/contact/', label: t.nav.contact },
+];
+---
+
+<header class="site-header">
+  <a class="logo" href={localePath(locale, '/')}>
+    <img src={site.branding.logo} alt={site.name} width="148" height="26" />
+  </a>
+  <nav class="main-nav" aria-label={t.nav.label}>
+    {links.map(({ href, label }) => (
+      <a href={localePath(locale, href)} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>
+    ))}
+  </nav>
+  <nav class="languages" aria-label={t.languageLabel}>
+    {locales.map((l) => (
+      <a
+        href={localePath(l, path)}
+        hreflang={l}
+        lang={l}
+        aria-label={getText(l).languageName}
+        aria-current={l === locale ? 'true' : undefined}
+      >{l.toUpperCase()}</a>
+    ))}
+  </nav>
+  <BookButton locale={locale} short />
+</header>

@@ -1,0 +1,23 @@
+# Generated
+node_modules/
+dist/
+.astro/
+.wrangler/
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+
+# Full-size photo originals (only the resized copies in public/images are committed)
+photos-inbox/
+
+# Private hotel paperwork: never commit invoices, registry or DNS account documents
+private/
+*.pdf
+*.doc
+*.docx
+what_is_needed.txt
+
+.DS_Store
+Thumbs.db

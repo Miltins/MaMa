@@ -1,0 +1,335 @@
+/* 1. Colours and type ------------------------------------------------ */
+:root {
+  color-scheme: dark;
+  --night: #0e1414; /* page background, from the MaMa damask artwork */
+  --panel: #18201f;
+  --line: #3a4342;
+  --cream: #f4ede2;
+  --muted: #c3c1b8;
+  --charcoal: #262d2e; /* the grey of the pattern */
+  --booking: #006ce4; /* Booking.com blue, booking buttons only */
+  --booking-hover: #0057b8;
+  --amber: #efb26b; /* links */
+
+  --serif: 'Cormorant Variable', Georgia, serif;
+  --sans: 'Commissioner Variable', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--cream);
+  font: 1.0625rem/1.6 var(--sans);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 1rem;
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.08;
+  font-variant-numeric: lining-nums; /* otherwise 111 looks like III */
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.6rem, 5.4vw, 4.6rem); }
+h2 { font-size: clamp(2.1rem, 3.6vw, 3.1rem); }
+h2.small { font-size: 1.6rem; margin-top: 2.5rem; }
+h3 { font-size: 1.9rem; margin-bottom: 0.25rem; }
+
+p { margin: 0 0 1.1rem; max-width: 62ch; }
+.lead { font-size: 1.15rem; max-width: 52ch; }
+a { color: var(--amber); text-underline-offset: 0.2em; }
+a:hover { color: var(--cream); }
+img { display: block; max-width: 100%; }
+
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip { position: absolute; left: -999px; z-index: 20; padding: 0.75rem 1rem; background: var(--night); }
+.skip:focus { left: 1rem; top: 1rem; }
+
+/* 2. Building blocks -------------------------------------------------- */
+.wrap { width: min(1240px, 100% - clamp(2rem, 8vw, 6rem)); margin-inline: auto; }
+.band { padding-block: clamp(3.5rem, 8vw, 7rem); }
+
+/* --shade darkens the pattern: 0% shows it fully, 100% hides it. */
+.damask,
+.hero::before {
+  --shade: rgb(14 20 20 / 30%);
+  background: linear-gradient(var(--shade), var(--shade)), url('/branding/damask.webp') center top / 460px;
+}
+
+.charcoal { background: var(--charcoal); }
+
+.button {
+  display: inline-block;
+  padding: 0.85rem 1.6rem;
+  border: 0;
+  background: var(--cream);
+  color: var(--night);
+  font: 600 1rem/1.3 var(--sans);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { background: #fff; color: var(--night); }
+.button.booking { background: var(--booking); color: #fff; }
+.button.booking:hover { background: var(--booking-hover); }
+
+.split { display: grid; gap: clamp(2rem, 6vw, 5.5rem); align-items: center; }
+.split > * { min-width: 0; }
+.split img { width: 100%; object-fit: cover; }
+.landscape { aspect-ratio: 4 / 3; }
+.portrait { aspect-ratio: 4 / 5; }
+.square { aspect-ratio: 1; object-position: 50% 20%; }
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 2rem;
+  margin-bottom: 2rem;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.mark { opacity: 0.75; }
+
+/* 3. Header and footer ------------------------------------------------ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0 clamp(1rem, 2.5vw, 2.25rem);
+  padding: 0.7rem clamp(1rem, 4vw, 3rem);
+  background: var(--night);
+}
+.logo { margin-right: auto; padding-block: 0.6rem; }
+.main-nav { display: flex; gap: clamp(1rem, 2.5vw, 2.25rem); }
+.main-nav a, .languages a { padding-block: 0.6rem; color: var(--cream); text-decoration: none; }
+.main-nav a:hover, .languages a:hover { color: var(--amber); }
+.main-nav [aria-current], .languages [aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--amber);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.45em;
+}
+.languages { display: flex; gap: 0.25rem; font-size: 0.95rem; }
+.languages a { padding-inline: 0.4rem; }
+.site-header .button { padding: 0.6rem 1.1rem; }
+
+.site-footer { padding-top: clamp(3rem, 6vw, 5rem); color: var(--muted); }
+.footer-grid { display: grid; gap: 2rem; }
+.footer-grid img { margin-bottom: 1rem; }
+address { font-style: normal; }
+address a { display: block; width: fit-content; padding-block: 0.3rem; }
+.footer-end {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 2.5rem 1.5rem;
+  font-size: 0.9rem;
+}
+.social { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+.social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--line);
+  color: var(--cream);
+  text-decoration: none;
+}
+.social a:hover { border-color: var(--amber); }
+.social svg { width: 1.25rem; height: 1.25rem; }
+
+/* 4. Pages ------------------------------------------------------------ */
+.hero { display: grid; }
+.hero-text { background: linear-gradient(var(--night), transparent 40%); }
+.hero-photo { position: relative; }
+.hero-photo img { width: 100%; height: 54svh; object-fit: cover; object-position: 50% 45%; }
+.hero-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 65%, var(--night));
+}
+.hero h1 { font-size: clamp(2.5rem, 4.1vw, 4.2rem); }
+.hero-text { padding: 0 clamp(1rem, 4vw, 3rem) 3.5rem; }
+
+.page-head { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.page-head h1:last-child, .page-head p:last-child { margin-bottom: 0; }
+
+.room-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.25rem 1rem; margin: 0; padding: 0; list-style: none; }
+.room-grid li:last-child { grid-column: span 2; }
+.room-card { display: block; color: inherit; text-decoration: none; }
+.room-card p { margin: 0; color: var(--muted); font-size: 1rem; }
+.room-card:hover h3 { color: var(--amber); }
+.room-cover { position: relative; display: grid; place-items: center; height: clamp(150px, 26vw, 250px); margin-bottom: 1rem; overflow: hidden; }
+.room-cover .mark { width: 45%; max-width: 150px; }
+.room-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s; }
+.room-card:focus-visible .room-photo { opacity: 1; }
+@media (hover: hover) {
+  .room-card:hover .room-photo { opacity: 1; }
+}
+
+#legend { --shade: rgb(14 20 20 / 55%); }
+.legend p { font: 500 1.35rem/1.5 var(--serif); }
+.legend .closing { display: flex; align-items: center; gap: 1.25rem; }
+.legend .closing p { margin: 0; font-size: 1.7rem; line-height: 1.3; }
+.legend .closing img { flex: none; width: 52px; height: auto; }
+
+.facts { margin: 0; }
+.facts dt { font: 500 1.5rem/1.3 var(--serif); }
+.facts dd { margin: 0 0 1.4rem; color: var(--muted); max-width: 55ch; }
+
+.room { display: grid; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.room h2 { font-size: 1.9rem; margin-top: 2.75rem; }
+/* First photo large, the rest in pairs. A photo left alone in the last row is wide. */
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.gallery a { aspect-ratio: 4 / 5; overflow: hidden; }
+.gallery a:first-child, .gallery a:nth-child(even):last-child { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+/* Exactly two photos: side by side. */
+.gallery:has(a:nth-child(2):last-child) a { grid-column: auto; aspect-ratio: 2 / 3; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; transition: scale 0.6s; }
+.gallery a:hover img { scale: 1.03; }
+
+.viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; padding: 1rem; border: 0; background: rgb(8 12 12 / 96%); color: var(--cream); }
+.viewer[open] { display: grid; grid-template-rows: 1fr auto; gap: 1rem; justify-items: center; }
+.viewer img { min-height: 0; max-height: 100%; object-fit: contain; align-self: center; }
+.viewer-controls { display: flex; gap: 0.75rem; }
+.viewer button { min-width: 3.5rem; min-height: 3rem; padding: 0 1.2rem; border: 1px solid #75807e; background: none; color: inherit; font: inherit; cursor: pointer; }
+.viewer button:hover { border-color: var(--amber); }
+
+.gallery-empty { display: grid; place-content: center; justify-items: center; gap: 1.25rem; aspect-ratio: 4 / 3; }
+.gallery-empty .mark { width: min(260px, 50vw); }
+.gallery-empty p { margin: 0; }
+.amenities { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 2rem; }
+.amenities li { padding-block: 0.4rem; break-inside: avoid; color: var(--muted); }
+
+.pager { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0 clamp(3rem, 6vw, 5rem); }
+.pager a { font: 500 1.6rem/1.2 var(--serif); font-variant-numeric: lining-nums; color: var(--cream); text-decoration: none; }
+.pager a:hover { color: var(--amber); }
+.pager a:last-child { text-align: right; }
+.pager span { display: block; margin-bottom: 0.25rem; font: 1rem var(--sans); color: var(--muted); }
+
+.two-spaces { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.two-spaces figure { margin: 0; }
+.two-spaces img { aspect-ratio: 3 / 4; }
+.photos-first .two-spaces img:last-child { object-position: 82% 50%; }
+.two-spaces figcaption { margin-top: 0.6rem; font: 500 1.4rem/1.2 var(--serif); }
+
+.spaces { display: grid; gap: clamp(3.5rem, 7vw, 6rem); }
+.photo-pair { display: grid; gap: 1rem; margin-top: 2rem; }
+.photo-pair img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+form { display: grid; gap: 1.1rem; margin-bottom: 1.5rem; }
+label { display: grid; gap: 0.35rem; min-width: 0; }
+input, select, textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #75807e;
+  border-radius: 0;
+  background: var(--night);
+  color: var(--cream);
+  font: inherit;
+}
+
+.contact-list { margin: 0 0 1.5rem; }
+.contact-list div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+.contact-list dt { color: var(--muted); }
+.contact-list dd { grid-row: 2; margin: 0; font-size: 1.2rem; overflow-wrap: anywhere; }
+.contact-list button {
+  grid-area: 1 / 2 / 3 / 3;
+  margin-left: 1rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--cream);
+  font: inherit;
+  cursor: pointer;
+}
+.contact-list button:hover { border-color: var(--amber); }
+
+.prose h2 { font-size: 1.8rem; margin: 2.25rem 0 0.5rem; }
+.draft { width: fit-content; padding: 0.7rem 1rem; background: var(--charcoal); }
+
+/* 5. Larger and smaller screens --------------------------------------- */
+@media (min-width: 600px) {
+  form { grid-template-columns: 1fr 1fr; }
+  .full { grid-column: 1 / -1; }
+}
+
+@media (min-width: 850px) {
+  .split { grid-template-columns: 1fr 1fr; }
+  .split.top { align-items: start; }
+  .split.legend { grid-template-columns: 5fr 7fr; align-items: stretch; }
+  .legend .portrait { height: 100%; aspect-ratio: auto; }
+  .split.wide-photo { grid-template-columns: 5fr 7fr; }
+  .room { grid-template-columns: 7fr 5fr; }
+  .room-text { position: sticky; top: 7rem; }
+  .footer-grid { grid-template-columns: repeat(3, 1fr); }
+
+  /* Text left, photo right. The ornament is a layer that reaches over the photo's edge and fades out there. */
+  .hero { position: relative; grid-template-columns: 2fr 3fr; align-items: center; background: none; }
+  .hero::before { content: ''; position: absolute; z-index: 1; inset: 0 42% 0 0; mask-image: linear-gradient(90deg, #000 68%, transparent); }
+  .hero-photo { order: 1; }
+  .hero-photo img { height: clamp(540px, 100svh - 70px, 960px); object-position: 50% 62%; }
+  .hero-photo::after { background: linear-gradient(90deg, var(--night), transparent 30%); }
+  .hero-text { position: relative; z-index: 1; align-self: stretch; align-content: center; background: none; padding: 3rem 1rem 3rem clamp(2rem, 5vw, 6rem); }
+
+  .photo-pair { grid-template-columns: 2fr 1fr; grid-auto-rows: clamp(300px, 34vw, 480px); }
+  .photo-pair img { aspect-ratio: auto; }
+  .spaces section:nth-child(even) .photo-pair { grid-template-columns: 1fr 2fr; }
+  .spaces section:nth-child(even) .photo-pair img:first-child { order: 1; }
+}
+
+@media (min-width: 1050px) {
+  .room-grid { grid-template-columns: repeat(4, 1fr); column-gap: 1.5rem; }
+}
+
+@media (max-width: 849px) {
+  html { scroll-padding-top: 1rem; }
+  .site-header { position: static; flex-wrap: wrap; padding-bottom: 0.2rem; }
+  .site-header .button { display: none; }
+  .main-nav { order: 1; width: 100%; justify-content: space-between; gap: 0.5rem; }
+}
+
+@media (max-width: 359px) {
+  .main-nav { font-size: 0.95rem; }
+  h1 { font-size: 2.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .room-photo, .gallery img { transition: none; }
+}

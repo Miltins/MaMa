@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import BookButton from '../../components/BookButton.astro';
+import Photo from '../../components/Photo.astro';
+import Social from '../../components/Social.astro';
+import { getText, localeRoutes, type Locale } from '../../i18n';
+import { fullAddress, mapUrl, phoneUrl, site } from '../../config/site';
+import { sitePhoto } from '../../lib/photos';
+
+export const getStaticPaths = localeRoutes;
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const { contact, events, practical } = getText(locale);
+const rows = [
+  { label: contact.phone, text: site.phone, href: phoneUrl },
+  { label: contact.email, text: site.email, href: `mailto:${site.email}` },
+  { label: contact.address, text: fullAddress, href: mapUrl },
+];
+---
+
+<Base locale={locale} path="/contact/" title={contact.title} description={contact.description}>
+  <section class="page-head damask">
+    <div class="wrap">
+      <h1>{contact.heading}</h1>
+      <p class="lead">{contact.intro}</p>
+    </div>
+  </section>
+
+  <section class="band wrap split">
+    <div>
+      <dl class="contact-list">
+        {rows.map(({ label, text, href }) => (
+          <div>
+            <dt>{label}</dt>
+            <dd><a href={href}>{text}</a></dd>
+            <button type="button" data-copy={text} data-done={contact.copied} aria-label={`${contact.copy}: ${label}`}>{contact.copy}</button>
+          </div>
+        ))}
+      </dl>
+      <p>{practical.location}</p>
+      <div class="actions">
+        <a class="button light" href={mapUrl} target="_blank" rel="noopener">{contact.map}</a>
+        <BookButton locale={locale} />
+      </div>
+      <h2 class="small">{contact.follow}</h2>
+      <Social />
+    </div>
+    <Photo photo={sitePhoto('street')} alt={events.streetAlt} class="square" priority />
+  </section>
+</Base>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    const original = button.textContent;
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(button.dataset.copy ?? '');
+      button.textContent = button.dataset.done ?? original;
+      setTimeout(() => (button.textContent = original), 2000);
+    });
+  }
+</script>

@@ -1,0 +1,29 @@
+---
+import Photo from './Photo.astro';
+import { getText, localePath, type Locale } from '../i18n';
+import { getRoomCopy, rooms } from '../data/rooms';
+import { listPhotos } from '../lib/photos';
+import { site } from '../config/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getText(locale);
+---
+
+<!-- Every card shows the MaMa ornament. With a mouse, the first room photo fades in on hover. -->
+<ul class="room-grid">
+  {rooms.map(({ id }) => (
+    <li>
+      <a class="room-card" href={localePath(locale, `/rooms/${id}/`)}>
+        <div class="room-cover damask">
+          <img class="mark" src={site.branding.mark} alt="" loading="lazy" />
+          <Photo photo={listPhotos(`rooms/${id}`)[0]} alt="" class="room-photo" sizes="(max-width: 1049px) 50vw, 25vw" />
+        </div>
+        <h3>{t.rooms.name(id)}</h3>
+        <p>{getRoomCopy(id, locale)?.summary ?? t.rooms.summarySoon}</p>
+      </a>
+    </li>
+  ))}
+</ul>

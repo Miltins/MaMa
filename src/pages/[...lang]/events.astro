@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import EventForm from '../../components/EventForm.astro';
+import Photo from '../../components/Photo.astro';
+import { getText, localeRoutes, type Locale } from '../../i18n';
+import { sitePhoto } from '../../lib/photos';
+
+export const getStaticPaths = localeRoutes;
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const { events } = getText(locale);
+---
+
+<Base locale={locale} path="/events/" title={events.title} description={events.description} image={sitePhoto('restaurant-wide')?.src}>
+  <section class="page-head damask">
+    <div class="wrap">
+      <h1>{events.heading}</h1>
+      <p class="lead">{events.intro}</p>
+      <a class="button light" href="#enquiry">{events.form.heading}</a>
+    </div>
+  </section>
+
+  <div class="band wrap spaces">
+    <section>
+      <h2>{events.restaurantName}</h2>
+      <p class="lead">{events.restaurantText}</p>
+      <div class="photo-pair">
+        <Photo photo={sitePhoto('restaurant-wide')} alt={events.hallAlt} sizes="(max-width: 849px) 100vw, 66vw" />
+        <Photo photo={sitePhoto('mirrors')} alt={events.mirrorsAlt} />
+      </div>
+    </section>
+    <section>
+      <h2>{events.lobbyName}</h2>
+      <p class="lead">{events.lobbyText}</p>
+      <div class="photo-pair">
+        <Photo photo={sitePhoto('lobby')} alt={events.lobbyAlt} sizes="(max-width: 849px) 100vw, 66vw" />
+        <Photo photo={sitePhoto('apples')} alt={events.applesAlt} />
+      </div>
+    </section>
+  </div>
+
+  <section class="damask" id="enquiry">
+    <div class="band wrap split top">
+      <div>
+        <h2>{events.form.heading}</h2>
+        <p class="lead">{events.form.intro}</p>
+        <Photo photo={sitePhoto('celebration')} alt={events.celebrationAlt} class="landscape" />
+      </div>
+      <div><EventForm locale={locale} /></div>
+    </div>
+  </section>
+
+  <section class="charcoal" id="heritage">
+    <div class="band wrap split">
+      <Photo photo={sitePhoto('exterior')} alt={events.exteriorAlt} class="square" />
+      <div>
+        <h2>{events.heritageHeading}</h2>
+        {events.heritage.map((paragraph) => <p class="lead">{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
+</Base>

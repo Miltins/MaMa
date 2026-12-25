@@ -1,0 +1,33 @@
+---
+import Social from './Social.astro';
+import { getText, localePath, type Locale } from '../i18n';
+import { fullAddress, mapUrl, phoneUrl, site } from '../config/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getText(locale);
+---
+
+<footer class="site-footer damask">
+  <div class="wrap footer-grid">
+    <div>
+      <img src={site.branding.logo} alt="" width="220" height="39" loading="lazy" />
+      <p>{t.tagline}</p>
+    </div>
+    <address>
+      <a href={mapUrl} target="_blank" rel="noopener">{fullAddress}</a>
+      <a href={phoneUrl}>{site.phone}</a>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </address>
+    <div>
+      <Social />
+      <p>{t.footer.events}</p>
+    </div>
+  </div>
+  <div class="wrap footer-end">
+    <span>© {new Date().getFullYear()} {site.name}. {t.footer.rights}</span>
+    <a href={localePath(locale, '/privacy/')}>{t.privacy.title}</a>
+  </div>
+</footer>

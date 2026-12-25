@@ -1,0 +1,78 @@
+---
+import Base from '../../../layouts/Base.astro';
+import BookButton from '../../../components/BookButton.astro';
+import Gallery from '../../../components/Gallery.astro';
+import { getText, localePath, localeRoutes, type Locale } from '../../../i18n';
+import { getRoomCopy, rooms, type Room } from '../../../data/rooms';
+import { listPhotos } from '../../../lib/photos';
+import { phoneUrl, site } from '../../../config/site';
+
+// 3 languages x 7 rooms = 21 pages.
+export function getStaticPaths() {
+  return localeRoutes().flatMap(({ params, props }) =>
+    rooms.map((room, index) => ({
+      params: { ...params, id: room.id },
+      props: {
+        ...props,
+        room,
+        previous: rooms[(index - 1 + rooms.length) % rooms.length],
+        next: rooms[(index + 1) % rooms.length],
+      },
+    })),
+  );
+}
+
+interface Props {
+  locale: Locale;
+  room: Room;
+  previous: Room;
+  next: Room;
+}
+const { locale, room, previous, next } = Astro.props;
+const t = getText(locale);
+const name = t.rooms.name(room.id);
+const copy = getRoomCopy(room.id, locale);
+const photos = listPhotos(`rooms/${room.id}`);
+---
+
+<Base
+  locale={locale}
+  path={`/rooms/${room.id}/`}
+  title={t.rooms.tabTitle(room.id)}
+  description={copy?.summary ?? `${t.rooms.tabTitle(room.id)}. ${t.rooms.description}`}
+  image={photos[0]?.src}
+>
+  <article class="band wrap room">
+    {photos.length > 0 ? <Gallery locale={locale} roomId={room.id} photos={photos} /> : (
+      <div class="gallery-empty damask">
+        <img class="mark" src={site.branding.mark} alt="" />
+        <p>{t.rooms.photoSoon}</p>
+      </div>
+    )}
+
+    <div class="room-text">
+      <h1>{name}</h1>
+      {copy ? copy.description.map((paragraph) => <p>{paragraph}</p>) : (
+        <p>
+          {t.rooms.descriptionSoon}{' '}
+          <a href={phoneUrl}>{site.phone}</a>, <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      )}
+      <BookButton locale={locale} />
+      <h2>{t.rooms.amenitiesHeading}</h2>
+      {room.maxGuests && <p>{t.rooms.maxGuests(room.maxGuests)}</p>}
+      <ul class="amenities">
+        {room.amenities.map((amenity) => <li>{t.amenities[amenity]}</li>)}
+      </ul>
+    </div>
+  </article>
+
+  <nav class="wrap pager" aria-label={t.rooms.pager}>
+    <a href={localePath(locale, `/rooms/${previous.id}/`)} rel="prev">
+      <span>{t.rooms.previous}</span>{t.rooms.name(previous.id)}
+    </a>
+    <a href={localePath(locale, `/rooms/${next.id}/`)} rel="next">
+      <span>{t.rooms.next}</span>{t.rooms.name(next.id)}
+    </a>
+  </nav>
+</Base>

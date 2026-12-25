@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getText, localeRoutes, type Locale } from '../../i18n';
+import { site } from '../../config/site';
+
+export const getStaticPaths = localeRoutes;
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const { privacy } = getText(locale);
+
+// Company details come from .env or Cloudflare settings, never from Git. See .env.example.
+const { PUBLIC_COMPANY_NAME, PUBLIC_COMPANY_REG, PUBLIC_COMPANY_ADDRESS } = import.meta.env;
+const company = [PUBLIC_COMPANY_NAME, PUBLIC_COMPANY_REG, PUBLIC_COMPANY_ADDRESS].filter(Boolean).join(', ');
+---
+
+<Base locale={locale} path="/privacy/" title={privacy.title} description={privacy.description}>
+  <article class="band wrap prose">
+    <h1>{privacy.title}</h1>
+    {!site.launched && <p class="draft">{privacy.draft}</p>}
+    {privacy.sections.map(({ heading, text }, index) => (
+      <section>
+        <h2>{heading}</h2>
+        <p>{text}</p>
+        {index === 0 && <p>{company && <>{company}<br /></>}<a href={`mailto:${site.email}`}>{site.email}</a></p>}
+      </section>
+    ))}
+  </article>
+</Base>

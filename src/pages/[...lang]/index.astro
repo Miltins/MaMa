@@ -1,0 +1,90 @@
+---
+import Base from '../../layouts/Base.astro';
+import BookButton from '../../components/BookButton.astro';
+import Photo from '../../components/Photo.astro';
+import RoomGrid from '../../components/RoomGrid.astro';
+import { getText, localePath, localeRoutes, type Locale } from '../../i18n';
+import { fullAddress, mapUrl, site } from '../../config/site';
+import { sitePhoto } from '../../lib/photos';
+
+export const getStaticPaths = localeRoutes;
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getText(locale);
+const { home, legend, practical } = t;
+---
+
+<Base locale={locale} path="/" title={home.title} description={home.description}>
+  <section class="hero damask">
+    <div class="hero-photo">
+      <Photo photo={sitePhoto('hero')} alt={home.heroAlt} sizes="(max-width: 849px) 100vw, 60vw" priority />
+    </div>
+    <div class="hero-text">
+      <h1>{home.heading}</h1>
+      <p class="lead">{home.intro}</p>
+      <BookButton locale={locale} />
+    </div>
+  </section>
+
+  <section class="band wrap">
+    <div class="section-head">
+      <h2>{home.roomsHeading}</h2>
+      <a href={localePath(locale, '/rooms/')}>{home.allRooms}</a>
+    </div>
+    <RoomGrid locale={locale} />
+  </section>
+
+  <section class="damask" id="legend">
+    <div class="band wrap split legend">
+      <Photo photo={sitePhoto('dog')} alt={legend.dogAlt} class="portrait" />
+      <div>
+        <h2>{legend.heading}</h2>
+        {legend.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <div class="closing">
+          <p>{legend.closing}</p>
+          <img src={site.branding.apple} alt="" width="192" height="180" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="charcoal">
+    <div class="band wrap split wide-photo">
+      <div>
+        <h2>{home.eventsHeading}</h2>
+        <p class="lead">{home.eventsText}</p>
+        <a class="button light" href={localePath(locale, '/events/')}>{home.eventsLink}</a>
+      </div>
+      <div class="two-spaces">
+        <figure>
+          <Photo photo={sitePhoto('restaurant')} alt={t.events.hallAlt} />
+          <figcaption>{t.events.restaurantName}</figcaption>
+        </figure>
+        <figure>
+          <Photo photo={sitePhoto('lobby')} alt={t.events.lobbyAlt} />
+          <figcaption>{t.events.lobbyName}</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band wrap split photos-first">
+    <div class="two-spaces">
+      <Photo photo={sitePhoto('breakfast')} alt={practical.breakfastAlt} sizes="(max-width: 849px) 50vw, 30vw" />
+      <Photo photo={sitePhoto('terrace')} alt={practical.terraceAlt} sizes="(max-width: 849px) 50vw, 60vw" />
+    </div>
+    <div>
+      <h2>{home.practicalHeading}</h2>
+      <dl class="facts">
+        <dt>{practical.breakfastTitle}</dt><dd>{practical.breakfast}</dd>
+        <dt>{practical.petsTitle}</dt><dd>{practical.pets}</dd>
+        <dt>{practical.checkInTitle}</dt><dd>{practical.checkIn}</dd>
+        <dt>{practical.locationTitle}</dt>
+        <dd>{practical.location} <a href={mapUrl} target="_blank" rel="noopener">{fullAddress}</a></dd>
+      </dl>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,25 @@
+---
+import Base from '../../../layouts/Base.astro';
+import BookButton from '../../../components/BookButton.astro';
+import RoomGrid from '../../../components/RoomGrid.astro';
+import { getText, localeRoutes, type Locale } from '../../../i18n';
+
+export const getStaticPaths = localeRoutes;
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const { rooms } = getText(locale);
+---
+
+<Base locale={locale} path="/rooms/" title={rooms.title} description={rooms.description}>
+  <section class="page-head damask">
+    <div class="wrap">
+      <h1>{rooms.heading}</h1>
+      <p class="lead">{rooms.intro}</p>
+      <BookButton locale={locale} />
+    </div>
+  </section>
+  <section class="band wrap"><RoomGrid locale={locale} /></section>
+</Base>

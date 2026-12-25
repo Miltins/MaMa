@@ -1,0 +1,38 @@
+---
+import { getText, type Locale } from '../i18n';
+import { phoneUrl, site } from '../config/site';
+
+interface Props {
+  locale: Locale;
+}
+const { form } = getText(Astro.props.locale).events;
+---
+
+<!-- No server needed: the script turns the fields into an email in the visitor's own mail app. -->
+<form id="event-form" data-email={site.email} data-subject={form.subject}>
+  <label>{form.name}<input name="name" autocomplete="name" required data-label={form.name} /></label>
+  <label>{form.type}
+    <select name="type" data-label={form.type}>{form.types.map((type) => <option>{type}</option>)}</select>
+  </label>
+  <label>{form.date}<input name="date" type="date" data-label={form.date} /></label>
+  <label>{form.guests}<input name="guests" type="number" min="1" inputmode="numeric" data-label={form.guests} /></label>
+  <label class="full">{form.message}<textarea name="message" rows="4" data-label={form.message}></textarea></label>
+  <button class="button light full" type="submit">{form.submit}</button>
+</form>
+<p>{form.alternative} <a href={phoneUrl}>{site.phone}</a>, <a href={`mailto:${site.email}`}>{site.email}</a></p>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#event-form');
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const fields = form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[data-label]');
+    const lines = [...fields]
+      .filter((field) => field.value.trim() !== '')
+      .map((field) => `${field.dataset.label}: ${field.value.trim()}`);
+
+    const subject = encodeURIComponent(form.dataset.subject ?? '');
+    const body = encodeURIComponent(lines.join('\r\n'));
+    window.location.href = `mailto:${form.dataset.email}?subject=${subject}&body=${body}`;
+  });
+</script>

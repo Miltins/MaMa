@@ -1,0 +1,15 @@
+---
+import { getText, type Locale } from '../i18n';
+import { bookingUrl } from '../config/site';
+
+interface Props {
+  locale: Locale;
+  short?: boolean;
+}
+const { locale, short = false } = Astro.props;
+const t = getText(locale);
+---
+
+<a class:list={['button', 'booking', { short }]} href={bookingUrl} target="_blank" rel="noopener">
+  {short ? t.bookShort : t.book}<span class="visually-hidden"> ({t.opensInNewTab})</span>
+</a>

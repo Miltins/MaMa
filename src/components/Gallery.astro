@@ -1,0 +1,65 @@
+---
+import Photo from './Photo.astro';
+import { getText, type Locale } from '../i18n';
+import type { PhotoFile } from '../lib/photos';
+
+interface Props {
+  locale: Locale;
+  roomId: string;
+  photos: PhotoFile[];
+}
+const { locale, roomId, photos } = Astro.props;
+const { rooms } = getText(locale);
+---
+
+<!-- Without JavaScript each photo is a normal link to the large file. -->
+<div class="gallery">
+  {photos.map((photo, index) => (
+    <a href={photo.src} aria-label={`${rooms.enlarge}: ${rooms.photoAlt(roomId, index + 1)}`}>
+      <Photo photo={photo} alt={rooms.photoAlt(roomId, index + 1)} priority={index === 0} sizes="(max-width: 849px) 100vw, 60vw" />
+    </a>
+  ))}
+</div>
+
+<dialog class="viewer" aria-label={rooms.viewer}>
+  <img alt="" />
+  <div class="viewer-controls">
+    <button type="button" data-step="-1" aria-label={rooms.previous}>←</button>
+    <button type="button" data-close>{rooms.close}</button>
+    <button type="button" data-step="1" aria-label={rooms.next}>→</button>
+  </div>
+</dialog>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.gallery a')];
+  const viewer = document.querySelector<HTMLDialogElement>('.viewer');
+  const large = viewer?.querySelector('img');
+  let current = 0;
+
+  function show(index: number) {
+    if (!large) return;
+    current = (index + links.length) % links.length;
+    large.src = links[current].href;
+    large.alt = links[current].querySelector('img')?.alt ?? '';
+  }
+
+  links.forEach((link, index) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      show(index);
+      viewer?.showModal();
+    });
+  });
+
+  viewer?.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+    if (target.dataset.step) show(current + Number(target.dataset.step));
+    // A click on the dark area around the photo also closes the viewer.
+    else if (target === viewer || target.hasAttribute('data-close')) viewer.close();
+  });
+
+  viewer?.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') show(current - 1);
+    if (event.key === 'ArrowRight') show(current + 1);
+  });
+</script>

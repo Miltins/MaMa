@@ -18,7 +18,6 @@ export const en: Dictionary = {
     intro: 'A family-owned boutique hotel in a wooden house from 1910, between the Lielupe river and the sea in Majori.',
     heroAlt: 'The lit wooden façade of the MaMa hotel at night, with the moon between clouds',
     roomsHeading: 'Seven rooms, each with its own story',
-    allRooms: 'All rooms',
     eventsHeading: 'Spaces for your celebration',
     eventsText:
       'We offer two spaces for private events: the restaurant with its crystal chandelier, and the lobby with purple sofas and a TV.',

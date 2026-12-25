@@ -20,7 +20,6 @@ export const lv = {
     intro: 'Ģimenes boutique viesnīca 1910. gadā celtā koka namā Majoros, starp Lielupi un jūru.',
     heroAlt: 'Viesnīcas MaMa izgaismotā koka fasāde naktī, virs tās mēness starp mākoņiem',
     roomsHeading: 'Septiņi numuri, katrs ar savu stāstu',
-    allRooms: 'Visi numuri',
     eventsHeading: 'Telpas jūsu svinībām',
     eventsText:
       'Privātiem pasākumiem piedāvājam divas telpas: restorānu ar kristāla lustru un lobiju ar violetiem dīvāniem un televizoru.',

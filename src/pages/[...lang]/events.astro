@@ -42,7 +42,7 @@ const { events } = getText(locale);
     </section>
   </div>
 
-  <section class="damask" id="enquiry">
+  <section class="charcoal" id="enquiry">
     <div class="band wrap split top">
       <div>
         <h2>{events.form.heading}</h2>
@@ -50,16 +50,6 @@ const { events } = getText(locale);
         <Photo photo={sitePhoto('celebration')} alt={events.celebrationAlt} class="landscape" />
       </div>
       <div><EventForm locale={locale} /></div>
-    </div>
-  </section>
-
-  <section class="charcoal" id="heritage">
-    <div class="band wrap split">
-      <Photo photo={sitePhoto('exterior')} alt={events.exteriorAlt} class="square" />
-      <div>
-        <h2>{events.heritageHeading}</h2>
-        {events.heritage.map((paragraph) => <p class="lead">{paragraph}</p>)}
-      </div>
     </div>
   </section>
 </Base>

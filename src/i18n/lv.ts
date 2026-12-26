@@ -115,7 +115,7 @@ export const lv = {
 
 
   events: {
-    title: 'Pasākumu telpas un nama vēsture',
+    title: 'Pasākumu telpas',
     description:
       'Divas telpas privātiem pasākumiem viesnīcā MaMa Majoros, Jūrmalā. Nosūtiet pieprasījumu kāzām, svinībām, vakariņām vai sanāksmei 1910. gada koka namā.',
     heading: 'Pasākumu telpas',
@@ -130,12 +130,6 @@ export const lv = {
     restaurantText: 'Gaiša zāle ar kristāla lustru, spoguļiem pie griestiem un krēsliem ar suņu portretiem. Ietilpību, laiku un cenu saskaņosim atbilstoši jūsu iecerei.',
     lobbyName: 'Lobijs',
     lobbyText: 'Atpūtas telpa ar violetiem dīvāniem, polsterētu sienu un televizoru. Pie sienas rozes un sarkanie āboli, kas ir viens no MaMa simboliem.',
-    heritageHeading: 'Koka nams kopš 1910. gada',
-    heritage: [
-      'Nams celts 1910. gadā un ar mīlestību atjaunots 2007. gadā. Kokgriezumu mežģīnes zem jumta, balkona margas un slēģi ir Jūrmalas vasarnīcu arhitektūras rokraksts.',
-      'Aiz vēsturiskās fasādes slēpjas pavisam cita pasaule: mūsdienīgs dizains, baroka mēbeles un viegla ironija.',
-    ],
-    exteriorAlt: 'Viesnīcas MaMa koka fasāde ar balkonu dienas gaismā',
     streetAlt: 'Viesnīcas MaMa sarkanā koka siena ar apgleznotiem slēģiem un galdiņiem pie ieejas',
     form: {
       heading: 'Pieprasīt telpas pasākumam',

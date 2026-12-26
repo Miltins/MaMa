@@ -111,7 +111,7 @@ export const en: Dictionary = {
   },
 
   events: {
-    title: 'Event spaces and heritage',
+    title: 'Event spaces',
     description:
       'Two spaces for private events at Boutique Hotel MaMa in Majori, Jūrmala. Enquire about a wedding, celebration, dinner or meeting in a wooden house from 1910.',
     heading: 'Event spaces',
@@ -126,12 +126,6 @@ export const en: Dictionary = {
     restaurantText: 'A bright hall with a crystal chandelier, a mirrored ceiling and chairs with dog portraits. We agree on capacity, hours and price around your plans.',
     lobbyName: 'Lobby',
     lobbyText: 'A lounge with purple sofas, an upholstered wall and a TV. On the wall are roses and the red apples that are one of the symbols of MaMa.',
-    heritageHeading: 'A wooden house since 1910',
-    heritage: [
-      'The house was built in 1910 and lovingly restored in 2007. The carved wooden lace under the roof, the balcony railing and the shutters are the signature of Jūrmala’s summer-house architecture.',
-      'Behind the historic façade is a different world: contemporary design, baroque furniture and a light touch of irony.',
-    ],
-    exteriorAlt: 'The wooden façade and balcony of the MaMa hotel in daylight',
     streetAlt: 'The red wooden wall of the MaMa hotel with painted shutters and tables by the entrance',
     form: {
       heading: 'Enquire about the event spaces',

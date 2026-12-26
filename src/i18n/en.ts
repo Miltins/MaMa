@@ -12,17 +12,21 @@ export const en: Dictionary = {
 
   home: {
     title: 'Boutique hotel in Majori, Jūrmala',
-    description:
-      'MaMa is a family-owned boutique hotel in a 1910 wooden house in Majori, Jūrmala: seven rooms, 600 m from the beach, pets welcome.',
+    description: 'MaMa is a family-owned boutique hotel in a 1910 wooden house in Majori, Jūrmala: seven rooms, 600 m from the beach, pets welcome.',
     heading: 'Where the dreams of happy people live',
-    intro: 'A family-owned boutique hotel in a wooden house from 1910, between the Lielupe river and the sea in Majori.',
+    intro: 'Welcome to a family-run design hotel in the very heart of Jūrmala, where the historic charm of wooden architecture meets modern comfort and personal hospitality.',
     heroAlt: 'The lit wooden façade of the MaMa hotel at night, with the moon between clouds',
+    highlights: [
+      { title: 'Authentic wooden architecture', text: 'Built in 1910 and lovingly restored in 2007.' },
+      { title: 'A wonderful location', text: '150 m from the pedestrian Jomas street, 600 m from the beach, close to the picturesque Lielupe river.' },
+      { title: 'À la carte breakfast', text: '8 delicious breakfast sets to choose from, every day from 9:00 to 12:00.' },
+    ],
     roomsHeading: 'Seven rooms, each with its own story',
     eventsHeading: 'Spaces for your celebration',
-    eventsText:
-      'We offer two spaces for private events: the restaurant with its crystal chandelier, and the lobby with purple sofas and a TV.',
+    eventsText: 'We offer two spaces for private events: the restaurant with its crystal chandelier, and the lobby with purple sofas and a TV.',
     eventsLink: 'About the event spaces',
     practicalHeading: 'Good to know',
+    closing: 'MaMa - a place where every stay has its own story ♡',
   },
 
   legend: {

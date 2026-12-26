@@ -29,6 +29,12 @@ const { home, legend, practical } = t;
     </div>
   </section>
 
+  <section class="facts highlights">
+    <dl class="wrap">
+      {home.highlights.map(({ title, text }) => <div><dt>{title}</dt><dd>{text}</dd></div>)}
+    </dl>
+  </section>
+
   <section class="band wrap" id="rooms">
     <div class="section-head">
       <h2>{home.roomsHeading}</h2>
@@ -86,4 +92,5 @@ const { home, legend, practical } = t;
       </dl>
     </div>
   </section>
+    <p class="wrap farewell">{home.closing}</p>
 </Base>

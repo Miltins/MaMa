@@ -14,17 +14,21 @@ export const lv = {
 
   home: {
     title: 'Boutique viesnīca Majoros, Jūrmalā',
-    description:
-      'MaMa ir ģimenes boutique viesnīca 1910. gada koka namā Majoros, Jūrmalā: septiņi numuri, 600 m līdz jūrai, mājdzīvnieki laipni gaidīti.',
+    description: 'MaMa ir ģimenes boutique viesnīca 1910. gada koka namā Majoros, Jūrmalā: septiņi numuri, 600 m līdz jūrai, mājdzīvnieki laipni gaidīti.',
     heading: 'Vieta, kur dzīvo laimīgu cilvēku sapņi',
-    intro: 'Ģimenes boutique viesnīca 1910. gadā celtā koka namā Majoros, starp Lielupi un jūru.',
+    intro: 'Laipni lūgti ģimenes dizaina viesnīcā pašā Jūrmalas sirdī, kur vēsturiskais koka arhitektūras šarms satiekas ar mūsdienu komfortu un personisku viesmīlību.',
     heroAlt: 'Viesnīcas MaMa izgaismotā koka fasāde naktī, virs tās mēness starp mākoņiem',
+    highlights: [
+      { title: 'Autentiska koka arhitektūra', text: 'Ēka celta 1910. gadā un ar mīlestību atjaunota 2007. gadā.' },
+      { title: 'Lieliska atrašanās vieta', text: '150 m no Jomas gājēju ielas, 600 m no pludmales, netālu no gleznainās Lielupes.' },
+      { title: 'À la carte brokastis', text: '8 gardi brokastu komplekti pēc izvēles, katru dienu no plkst. 9.00 līdz 12.00.' },
+    ],
     roomsHeading: 'Septiņi numuri, katrs ar savu stāstu',
     eventsHeading: 'Telpas jūsu svinībām',
-    eventsText:
-      'Privātiem pasākumiem piedāvājam divas telpas: restorānu ar kristāla lustru un lobiju ar violetiem dīvāniem un televizoru.',
+    eventsText: 'Privātiem pasākumiem piedāvājam divas telpas: restorānu ar kristāla lustru un lobiju ar violetiem dīvāniem un televizoru.',
     eventsLink: 'Par pasākumu telpām',
     practicalHeading: 'Labi zināt',
+    closing: 'MaMa - vieta, kur katrai viesošanās reizei ir savs stāsts ♡',
   },
 
   legend: {

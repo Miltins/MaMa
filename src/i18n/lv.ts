@@ -61,7 +61,6 @@ export const lv = {
     name: (id: string) => id,
     /** Browser tab and search results, where the number alone says too little. */
     tabTitle: (id: string) => `Numurs ${id}`,
-    photoSoon: 'Foto drīzumā',
     amenitiesHeading: 'Numurā',
     guests: (count: number) => `Var nakšņot ${count} personas`,
     size: (squareMetres: string) => `${squareMetres} m²`,

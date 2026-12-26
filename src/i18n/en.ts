@@ -58,7 +58,6 @@ export const en: Dictionary = {
     description: 'The seven rooms of Boutique Hotel MaMa in Majori, Jūrmala. See each room and book on Booking.com.',
     name: (id) => id,
     tabTitle: (id) => `Room ${id}`,
-    photoSoon: 'Photos coming soon',
     amenitiesHeading: 'In the room',
     guests: (count) => `Space for ${count} people`,
     size: (squareMetres) => `${squareMetres} m²`,

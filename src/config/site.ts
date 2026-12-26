@@ -9,10 +9,8 @@ export const site = {
    */
   launched: false,
 
-  // TODO(OWNER): Choose between 'MaMa Boutique Hotel';'Boutique Hotel MaMa';'Hotel MaMa';'MaMa'.
-  name: 'MaMa Boutique Hotel',
+  name: 'Boutique Hotel MaMa',
 
-  // TODO(owner): check phone and email.
   phone: '+371 67761271',
   email: 'info@hotelmama.lv',
   address: {

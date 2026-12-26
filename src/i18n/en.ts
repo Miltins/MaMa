@@ -51,7 +51,7 @@ export const en: Dictionary = {
   },
 
   rooms: {
-    description: 'The seven rooms of MaMa Boutique Hotel in Majori, Jūrmala. See each room and book on Booking.com.',
+    description: 'The seven rooms of Boutique Hotel MaMa in Majori, Jūrmala. See each room and book on Booking.com.',
     name: (id) => id,
     tabTitle: (id) => `Room ${id}`,
     photoSoon: 'Photos coming soon',
@@ -88,7 +88,7 @@ export const en: Dictionary = {
   events: {
     title: 'Event spaces and heritage',
     description:
-      'Two spaces for private events at MaMa Boutique Hotel in Majori, Jūrmala. Enquire about a wedding, celebration, dinner or meeting in a wooden house from 1910.',
+      'Two spaces for private events at Boutique Hotel MaMa in Majori, Jūrmala. Enquire about a wedding, celebration, dinner or meeting in a wooden house from 1910.',
     heading: 'Event spaces',
     intro:
       'The restaurant and the lobby are available for weddings, family celebrations and other private events.',
@@ -125,7 +125,7 @@ export const en: Dictionary = {
 
   contact: {
     title: 'Contact and location',
-    description: 'MaMa Boutique Hotel: Tirgoņu iela 22, Majori, Jūrmala. Phone, email and directions.',
+    description: 'Boutique Hotel MaMa: Tirgoņu iela 22, Majori, Jūrmala. Phone, email and directions.',
     heading: 'Contact',
     intro: 'Call, write or simply come and visit.',
     phone: 'Phone',
@@ -139,10 +139,10 @@ export const en: Dictionary = {
 
   privacy: {
     title: 'Privacy and cookies',
-    description: 'How the MaMa Boutique Hotel website handles personal data and cookies.',
+    description: 'How the Boutique Hotel MaMa website handles personal data and cookies.',
     draft: 'Draft. The hotel owner must review this text before launch.',
     sections: [
-      { heading: 'Who is responsible', text: 'The operator of MaMa Boutique Hotel is responsible for the processing of personal data. Send questions about your data to the email address below.' },
+      { heading: 'Who is responsible', text: 'The operator of Boutique Hotel MaMa is responsible for the processing of personal data. Send questions about your data to the email address below.' },
       { heading: 'What we receive', text: 'If you call or write to us, we use what you tell us only to reply and to prepare your stay or event. The event form stores nothing: it only prepares a message in your own email app.' },
       { heading: 'Bookings', text: 'Bookings are made on Booking.com, where the Booking.com privacy policy applies.' },
       { heading: 'Cookies', text: 'This website uses no analytics or advertising cookies. Our hosting provider, Cloudflare, may process technical data such as your IP address to keep the site secure.' },
@@ -150,5 +150,5 @@ export const en: Dictionary = {
     ],
   },
 
-  footer: { events: 'The restaurant and the lobby are available for private events.', rights: 'All rights reserved.' },
+  footer: { rights: 'All rights reserved.' },
 };

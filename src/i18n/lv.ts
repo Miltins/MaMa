@@ -153,7 +153,7 @@ export const lv = {
     ],
   },
 
-  footer: { events: 'Restorāns un lobijs ir pieejami privātiem pasākumiem.', rights: 'Visas tiesības aizsargātas.' },
+  footer: { rights: 'Visas tiesības aizsargātas.' },
 };
 
 export type Dictionary = typeof lv;

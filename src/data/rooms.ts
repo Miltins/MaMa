@@ -1,74 +1,104 @@
-import type { Locale } from '../i18n';
-import { lv } from './room-copy/lv';
-import { en } from './room-copy/en';
-import { ru } from './room-copy/ru';
-
-/** Seven rooms in the order they appear on the site. */
-export const roomIds = ['111', '222', '333', '555', '777', '888', '999'] as const;
-export type RoomId = (typeof roomIds)[number];
+export type RoomId = '111' | '222' | '333' | '555' | '777' | '888' | '999';
+export type RoomType = 'double' | 'studio' | 'deluxe';
 
 /** To add something: add its key here, then its name in src/i18n/lv.ts, en.ts and ru.ts. */
 export type Amenity =
-  | 'doubleBed'
-  | 'desk'
-  | 'tv'
-  | 'wifi'
-  | 'airConditioning'
-  | 'safe'
-  | 'minibar'
-  | 'heatedFloor'
-  | 'hairdryer'
-  | 'bathtub'
+  | 'threeRooms'
+  | 'queenBed'
+  | 'sofaBed'
+  | 'loungeChairs'
+  | 'chaiseLongue'
+  | 'diningTable'
   | 'kitchen'
+  | 'fridge'
+  | 'dishwasher'
+  | 'stove'
+  | 'extractorHood'
+  | 'tableware'
+  | 'kettle'
+  | 'bar'
+  | 'airConditioning'
+  | 'desk'
+  | 'wardrobe'
+  | 'safe'
+  | 'luggageRack'
+  | 'chestOfDrawers'
+  | 'tv'
+  | 'showerRoom'
+  | 'bathRoom'
+  | 'towelRail'
+  | 'hairdryer'
+  | 'atticRoom'
+  | 'wifi'
   | 'balcony'
   | 'riverView'
+  | 'streetView'
   | 'courtyardView';
 
 /** Facts that are the same in every language. */
 export interface Room {
   id: RoomId;
+  type: RoomType;
+  guests: number;
+  /** Square metres. */
+  size: number;
+  /** Shown on the room page in this order. */
   amenities: Amenity[];
-  /** Leave out until known: the line is hidden when it is missing. */
-  maxGuests?: number;
 }
 
-/** Text that differs per language. Lives in src/data/room-copy/. */
-export interface RoomCopy {
-  /** One sentence for room cards and search results. */
-  summary: string;
-  /** One string per paragraph on the room page. */
-  description: string[];
-}
+// Groups that repeat in several rooms.
+const basics: Amenity[] = ['airConditioning', 'desk', 'wardrobe', 'safe', 'luggageRack'];
+const fullKitchen: Amenity[] = ['kitchen', 'fridge', 'dishwasher', 'stove', 'extractorHood', 'tableware', 'kettle'];
 
-export type RoomCopyMap = Partial<Record<RoomId, RoomCopy>>;
-
-// TODO(owner): confirm these are in every room.
-const standard: Amenity[] = [
-  'doubleBed',
-  'desk',
-  'tv',
-  'wifi',
-  'airConditioning',
-  'safe',
-  'minibar',
-  'heatedFloor',
-  'hairdryer',
-];
-
-// TODO(owner): add maxGuests, plus balcony and view where they apply.
+/** Seven rooms in the order they appear on the site. 555 is last on purpose. */
 export const rooms: Room[] = [
-  { id: '111', amenities: [...standard] },
-  { id: '222', amenities: [...standard] },
-  { id: '333', amenities: [...standard] },
-  { id: '555', amenities: [...standard, 'kitchen'] },
-  { id: '777', amenities: [...standard] },
-  { id: '888', amenities: [...standard, 'kitchen'] },
-  { id: '999', amenities: [...standard, 'kitchen', 'bathtub'] },
+  {
+    id: '111',
+    type: 'double',
+    guests: 2,
+    size: 20,
+    amenities: ['queenBed', 'fridge', 'kettle', ...basics, 'tv', 'showerRoom', 'towelRail', 'hairdryer', 'wifi', 'balcony', 'streetView'],
+  },
+  {
+    id: '222',
+    type: 'double',
+    guests: 2,
+    size: 26,
+    amenities: ['queenBed', 'fridge', 'kettle', ...basics, 'chestOfDrawers', 'tv', 'showerRoom', 'towelRail', 'hairdryer', 'wifi', 'balcony', 'riverView'],
+  },
+  {
+    id: '333',
+    type: 'double',
+    guests: 2,
+    size: 22,
+    amenities: ['queenBed', 'fridge', 'kettle', ...basics, 'chestOfDrawers', 'tv', 'showerRoom', 'towelRail', 'hairdryer', 'wifi', 'riverView'],
+  },
+  {
+    id: '777',
+    type: 'double',
+    guests: 2,
+    size: 14,
+    amenities: ['queenBed', 'fridge', 'kettle', ...basics, 'tv', 'showerRoom', 'towelRail', 'hairdryer', 'wifi', 'courtyardView'],
+  },
+  {
+    id: '888',
+    type: 'studio',
+    guests: 4,
+    size: 29,
+    amenities: ['queenBed', 'sofaBed', ...fullKitchen, ...basics, 'chestOfDrawers', 'tv', 'showerRoom', 'towelRail', 'hairdryer', 'wifi', 'courtyardView'],
+  },
+  {
+    id: '999',
+    type: 'studio',
+    guests: 2,
+    size: 32,
+    amenities: ['queenBed', 'loungeChairs', ...fullKitchen, 'bar', ...basics, 'chestOfDrawers', 'tv', 'bathRoom', 'towelRail', 'hairdryer', 'wifi', 'riverView'],
+  },
+  {
+    id: '555',
+    type: 'deluxe',
+    guests: 4,
+    size: 47.6,
+    amenities: ['threeRooms', 'queenBed', 'sofaBed', 'chaiseLongue', 'diningTable', ...fullKitchen, 'bar', ...basics, 'chestOfDrawers', 'tv', 'showerRoom', 'towelRail', 'hairdryer', 'atticRoom', 'wifi', 'riverView'],
+  },
 ];
-
-const copy: Record<Locale, RoomCopyMap> = { lv, en, ru };
-
-/** Returns undefined while the text is not written yet. The page then shows a short notice. */
-export function getRoomCopy(id: RoomId, locale: Locale): RoomCopy | undefined {
-  return copy[locale][id];
-}

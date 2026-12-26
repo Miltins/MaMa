@@ -37,7 +37,6 @@ VS Code offers the recommended extensions when you open the folder: Astro, Edito
 src/
   config/site.ts       phone, email, Booking.com link, social links, logo, launch switch
   data/rooms.ts        the seven rooms: amenities and guest numbers
-  data/room-copy/      room descriptions, one file per language
   i18n/                all other text, one file per language
   pages/[...lang]/     one file per page, built once per language
   components/          header, footer, room grid, booking button, event form
@@ -56,23 +55,6 @@ scripts/photos.mjs     resizes the originals
 Latvian has no prefix. The others do: `/rooms/111/`, `/en/rooms/111/`, `/ru/rooms/111/`.
 
 The folder `[...lang]` matches nothing (Latvian), `en` or `ru`, so each page is written once. `src/i18n/lv.ts` sets the shape, and `en.ts` and `ru.ts` must match it. Every page links to its other two versions with `hreflang`, and the sitemap is generated on build.
-
-## Add a room description
-
-In `src/data/room-copy/lv.ts`, `en.ts` and `ru.ts`, change the text of the room:
-
-```ts
-'111': {
-  summary: 'One sentence for the room card.',
-  description: ['First paragraph.', 'Second paragraph.'],
-},
-```
-
-Room facts go in `src/data/rooms.ts`:
-
-```ts
-{ id: '111', amenities: [...standard, 'riverView', 'balcony'], maxGuests: 2 },
-```
 
 ## Add photos
 

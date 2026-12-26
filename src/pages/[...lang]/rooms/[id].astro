@@ -3,9 +3,9 @@ import Base from '../../../layouts/Base.astro';
 import BookButton from '../../../components/BookButton.astro';
 import Gallery from '../../../components/Gallery.astro';
 import { getText, localePath, localeRoutes, type Locale } from '../../../i18n';
-import { getRoomCopy, rooms, type Room } from '../../../data/rooms';
+import { rooms, type Room } from '../../../data/rooms';
 import { listPhotos } from '../../../lib/photos';
-import { phoneUrl, site } from '../../../config/site';
+import { site } from '../../../config/site';
 
 // 3 languages x 7 rooms = 21 pages.
 export function getStaticPaths() {
@@ -31,7 +31,8 @@ interface Props {
 const { locale, room, previous, next } = Astro.props;
 const t = getText(locale);
 const name = t.rooms.name(room.id);
-const copy = getRoomCopy(room.id, locale);
+const type = t.roomTypes[room.type];
+const size = t.rooms.size(room.size.toLocaleString(locale));
 const photos = listPhotos(`rooms/${room.id}`);
 ---
 
@@ -39,7 +40,7 @@ const photos = listPhotos(`rooms/${room.id}`);
   locale={locale}
   path={`/rooms/${room.id}/`}
   title={t.rooms.tabTitle(room.id)}
-  description={copy?.summary ?? `${t.rooms.tabTitle(room.id)}. ${t.rooms.description}`}
+  description={`${type}, ${room.id}. ${t.rooms.description}`}
   image={photos[0]?.src}
 >
   <article class="band wrap room">
@@ -52,16 +53,12 @@ const photos = listPhotos(`rooms/${room.id}`);
 
     <div class="room-text">
       <h1>{name}</h1>
-      {copy ? copy.description.map((paragraph) => <p>{paragraph}</p>) : (
-        <p>
-          {t.rooms.descriptionSoon}{' '}
-          <a href={phoneUrl}>{site.phone}</a>, <a href={`mailto:${site.email}`}>{site.email}</a>
-        </p>
-      )}
+      <p class="lead">{type}</p>
       <BookButton locale={locale} />
       <h2>{t.rooms.amenitiesHeading}</h2>
-      {room.maxGuests && <p>{t.rooms.maxGuests(room.maxGuests)}</p>}
       <ul class="amenities">
+        <li>{t.rooms.guests(room.guests)}</li>
+        <li>{size}</li>
         {room.amenities.map((amenity) => <li>{t.amenities[amenity]}</li>)}
       </ul>
     </div>

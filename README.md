@@ -3,8 +3,6 @@
 Website for a family-owned boutique hotel MaMa.
 Seven rooms, three languages (Latvian, English, Russian), static HTML, no cookies.
 
-> Search the project for `TODO(owner)` to see them all. Until `launched` is `true` in `src/config/site.ts`, search engines are told not to index the site.
-
 ## Stack
 
 | Part | Choice | Why |
@@ -17,7 +15,7 @@ Seven rooms, three languages (Latvian, English, Russian), static HTML, no cookie
 
 ## Run it
 
-You need Git and [Node.js 22](https://nodejs.org/en/download) (22.23.4 or later). Node 24 and 26 need macOS 13.5 or newer.
+You need Git and [Node.js 22](https://nodejs.org/en/download) (22.23.4 or later).
 
 ```bash
 npm install

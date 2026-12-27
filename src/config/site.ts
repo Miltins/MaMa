@@ -1,7 +1,3 @@
-/**
- * Everything that needs to be double checked.
- * Search the project for "TODO(owner)" to find things that still need checking.
- */
 export const site = {
   /**
    * false = search engines are told not to index the site.

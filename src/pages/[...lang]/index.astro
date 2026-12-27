@@ -4,7 +4,7 @@ import BookButton from '../../components/BookButton.astro';
 import Photo from '../../components/Photo.astro';
 import RoomGrid from '../../components/RoomGrid.astro';
 import { getText, localePath, localeRoutes, type Locale } from '../../i18n';
-import { fullAddress, mapUrl, site } from '../../config/site';
+import { site } from '../../config/site';
 import { sitePhoto } from '../../lib/photos';
 
 export const getStaticPaths = localeRoutes;
@@ -77,20 +77,14 @@ const { home, legend, practical } = t;
     </div>
   </section>
 
-  <section class="band wrap split photos-first">
+  <section class="band wrap photos-first">
+    <h2>{home.practicalHeading}</h2>
+    <dl class="facts facts-grid">
+      {practical.facts.map(({ title, text }) => <div><dt>{title}</dt><dd>{text}</dd></div>)}
+    </dl>
     <div class="two-spaces">
-      <Photo photo={sitePhoto('breakfast')} alt={practical.breakfastAlt} sizes="(max-width: 849px) 50vw, 30vw" />
-      <Photo photo={sitePhoto('terrace')} alt={practical.terraceAlt} sizes="(max-width: 849px) 50vw, 60vw" />
-    </div>
-    <div>
-      <h2>{home.practicalHeading}</h2>
-      <dl class="facts">
-        <dt>{practical.breakfastTitle}</dt><dd>{practical.breakfast}</dd>
-        <dt>{practical.petsTitle}</dt><dd>{practical.pets}</dd>
-        <dt>{practical.checkInTitle}</dt><dd>{practical.checkIn}</dd>
-        <dt>{practical.locationTitle}</dt>
-        <dd>{practical.location} <a href={mapUrl} target="_blank" rel="noopener">{fullAddress}</a></dd>
-      </dl>
+      <Photo photo={sitePhoto('breakfast')} alt={practical.breakfastAlt} sizes="50vw" />
+      <Photo photo={sitePhoto('terrace')} alt={practical.terraceAlt} sizes="50vw" />
     </div>
   </section>
     <p class="wrap farewell">{home.closing}</p>

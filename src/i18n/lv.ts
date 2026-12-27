@@ -45,13 +45,16 @@ export const lv = {
   },
 
   practical: {
-    breakfastTitle: 'Brokastis',
-    breakfast: 'À la carte brokastis ar 8 komplektiem, ko izvēlēties, katru dienu 9.00–12.00.',
-    petsTitle: 'Mājdzīvnieki',
-    pets: 'Laipni gaidīti bez maksas. Lūdzam par tiem paziņot iepriekš.',
-    checkInTitle: 'Patstāvīga reģistrācija',
-    checkIn: 'Iespējama ārpus recepcijas darba laika, iepriekš vienojoties un samaksājot.',
-    locationTitle: 'Atrašanās vieta',
+    facts: [
+      { title: 'À la carte brokastis 15 €', text: '8 gardi brokastu komplekti pēc izvēles, katru dienu no plkst. 9.00 līdz 12.00.' },
+      { title: 'Mājdzīvnieki', text: 'Laipni gaidīti, iepriekš informējot, bez papildu maksas.' },
+      { title: 'Pieejama patstāvīga reģistrēšanās', text: 'Ārpus recepcijas darba laika, iepriekš vienojoties un veicot priekšapmaksu.' },
+      { title: 'Jumta terase ar skatu uz upi', text: 'Vieta nesteidzīgiem rītiem, saulainām pēcpusdienām un mierīgiem vakariem virs Jūrmalas jumtiem. Pieejama viesnīcas viesiem.' },
+      { title: 'Lieliska atrašanās vieta', text: '150 m no Jomas gājēju ielas, 600 m no pludmales, netālu no gleznainās Lielupes. 17 km no lidostas „Rīga”.' },
+      { title: 'Transfera pakalpojumi', text: 'Jūsu ērtībām piedāvājam transfērus no un uz lidostu, kā arī uz citiem galamērķiem, iepriekš vienojoties par maršrutu, laiku un cenu.' },
+      { title: 'Autostāvvieta', text: 'Pieejama bezmaksas autostāvvieta uz ielas pie viesnīcas. Autostāvvietu iepriekš rezervēt nav iespējams. Lūdzu, ņemiet vērā, ka iebraukšanas maksa Jūrmalas īpašā režīma zonā ir 5 € par dienu.' },
+      { title: 'Nesmēķētāju viesnīca', text: 'Smēķēšana visās viesnīcas iekštelpās, tostarp viesu numuros, ir aizliegta.' },
+    ],
     location: '150 m līdz Jomas ielai, 600 m līdz pludmalei, netālu no Lielupes.',
     breakfastAlt: 'Brokastu galds ar kruasāniem, sieru, ievārījumu un tēju',
     terraceAlt: 'Jumta terase saulrietā ar skatu uz Lielupi',

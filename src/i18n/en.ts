@@ -43,13 +43,16 @@ export const en: Dictionary = {
   },
 
   practical: {
-    breakfastTitle: 'Breakfast',
-    breakfast: 'À la carte breakfast with 8 set choices, served daily from 9:00 to 12:00.',
-    petsTitle: 'Pets',
-    pets: 'Welcome free of charge. Please let us know in advance.',
-    checkInTitle: 'Self check-in',
-    checkIn: 'Available outside reception hours, by prior arrangement and with prepayment.',
-    locationTitle: 'Location',
+    facts: [
+      { title: 'À la carte breakfast €15', text: '8 delicious breakfast sets to choose from, every day from 9:00 to 12:00.' },
+      { title: 'Pets', text: 'Welcome at no extra charge. Please let us know in advance.' },
+      { title: 'Self check-in available', text: 'Outside reception hours, by prior arrangement and with prepayment.' },
+      { title: 'Roof terrace with a river view', text: 'A place for unhurried mornings, sunny afternoons and quiet evenings above the rooftops of Jūrmala. Open to hotel guests.' },
+      { title: 'A wonderful location', text: '150 m from the pedestrian Jomas street, 600 m from the beach, close to the picturesque Lielupe river. 17 km from Riga Airport.' },
+      { title: 'Transfer service', text: 'For your convenience, we offer transfers to and from the airport and to other destinations. Route, time and price are agreed in advance.' },
+      { title: 'Parking', text: 'Free street parking is available by the hotel. Parking spaces cannot be reserved in advance. Please note that the fee for driving into Jūrmala’s special regime zone is €5 per day.' },
+      { title: 'Non-smoking hotel', text: 'Smoking is not allowed anywhere inside the hotel, including the guest rooms.' },
+    ],
     location: '150 m from Jomas street, 600 m from the beach, close to the Lielupe river.',
     breakfastAlt: 'A breakfast table with croissants, cheese, jam and tea',
     terraceAlt: 'The roof terrace at sunset, overlooking the Lielupe river',

@@ -140,7 +140,7 @@ export const en: Dictionary = {
   },
 
   events: {
-    title: 'Event spaces',
+    title: 'Event spaces in Jūrmala',
     description:
       'Two spaces for private events at Boutique Hotel MaMa in Majori, Jūrmala. Enquire about a wedding, celebration, dinner or meeting in a wooden house from 1910.',
     heading: 'Event spaces',

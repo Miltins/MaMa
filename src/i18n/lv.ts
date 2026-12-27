@@ -144,7 +144,7 @@ export const lv = {
   },
 
   events: {
-    title: 'Pasākumu telpas',
+    title: 'Pasākumu telpas Jūrmalā',
     description:
       'Divas telpas privātiem pasākumiem viesnīcā MaMa Majoros, Jūrmalā. Nosūtiet pieprasījumu kāzām, svinībām, vakariņām vai sanāksmei 1910. gada koka namā.',
     heading: 'Pasākumu telpas',

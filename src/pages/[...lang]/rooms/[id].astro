@@ -32,7 +32,7 @@ const t = getText(locale);
 const name = t.rooms.name(room.id);
 const type = t.roomTypes[room.type];
 const size = t.rooms.size(room.size.toLocaleString(locale));
-const photos = listPhotos(`rooms/${room.id}`);
+const photos = listPhotos(`rooms/${room.id}`).map((photo, index) => ({ photo, alt: t.rooms.photoAlt(room.id, index + 1) }));
 ---
 
 <Base
@@ -40,10 +40,10 @@ const photos = listPhotos(`rooms/${room.id}`);
   path={`/rooms/${room.id}/`}
   title={t.rooms.tabTitle(room.id)}
   description={`${type}, ${room.id}. ${t.rooms.description}`}
-  image={photos[0]?.src}
+  image={photos[0]?.photo.src}
 >
   <article class="band wrap room">
-    <Gallery locale={locale} roomId={room.id} photos={photos} />
+    <Gallery locale={locale} photos={photos} />
 
     <div class="room-text">
       <h1>{name}</h1>

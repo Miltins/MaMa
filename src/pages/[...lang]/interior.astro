@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Gallery from '../../components/Gallery.astro';
+import { getText, localeRoutes, type Locale } from '../../i18n';
+import { sitePhoto } from '../../lib/photos';
+
+export const getStaticPaths = localeRoutes;
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const { interior } = getText(locale);
+const photos = Object.entries(interior.photos).flatMap(([name, alt]) => {
+  const photo = sitePhoto(`interior-${name}`);
+  return photo ? [{ photo, alt }] : [];
+});
+---
+
+<Base locale={locale} path="/interior/" title={interior.title} description={interior.description} image={photos[0]?.photo.src}>
+  <section class="page-head damask">
+    <div class="wrap">
+      <h1>{interior.heading}</h1>
+    </div>
+  </section>
+  <section class="band wrap">
+    <Gallery locale={locale} photos={photos} even />
+  </section>
+</Base>

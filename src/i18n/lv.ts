@@ -5,7 +5,7 @@
 export const lv = {
   languageName: 'Latviešu',
   skipToContent: 'Pāriet uz saturu',
-  nav: { label: 'Galvenā izvēlne', rooms: 'Numuri', events: 'Pasākumi', legend: 'Leģenda', contact: 'Kontakti' },
+  nav: { label: 'Galvenā izvēlne', rooms: 'Numuri', interior: 'Interjers', events: 'Pasākumi', legend: 'Leģenda', contact: 'Kontakti' },
   languageLabel: 'Valoda',
   book: 'Rezervēt Booking.com',
   bookShort: 'Rezervēt',
@@ -117,6 +117,31 @@ export const lv = {
     courtyardView: 'Skats uz sētu',
   },
 
+  interior: {
+    title: 'Interjers',
+    description:
+      'Viesnīcas MaMa interjers Majoros, Jūrmalā: kāpnes, stikla istaba uz jumta, ziedu griesti un dizaina detaļas.',
+    heading: 'Interjers ar elegantu ironiju',
+    /** Photo descriptions. The names match public/images/site/interior-*.webp, in the order they appear. */
+    photos: {
+      stairs: 'Koka kāpnes, violeta gaisma un MaMa burts M uz sienas',
+      'flower-ceiling': 'Griesti ar ziedu pļavu un spuldzēm',
+      hallway: 'Gaitenis ar Ādama gleznojumu no grīdas līdz griestiem',
+      'glass-room': 'Stikla istaba uz jumta ar violetu pufu un skatu uz priedēm',
+      apple: 'Sudrabaina skulptūra ar sarkanu ābolu',
+      adam: 'Ādama portrets gleznojumā',
+      perfume: 'Apaļš izgaismots spogulis un plaukts ar smaržām un dvieļiem',
+      staircase: 'Vītņu kāpnes un sudraba svečturi aiz stikla',
+      orchid: 'Balta orhideja uz antīka stila kolonnas',
+      doors: 'Durvis ar Ievas un Ādama gleznojumiem',
+      plants: 'Zaļi augi uz stikla plauktiem pie kāpnēm',
+      eve: 'Ievas gleznojums aiz stikla sienas un koka kāpnēm',
+      roof: 'Stikla istaba uz jumta terases',
+      drinks: 'Kokteiļi un narcises uz galda ar ornamentu',
+      handrail: 'Koka margas un stikla plaukti',
+      towels: 'Balti dvieļi uz stikla plaukta',
+    },
+  },
 
   events: {
     title: 'Pasākumu telpas',

@@ -5,18 +5,19 @@ import type { PhotoFile } from '../lib/photos';
 
 interface Props {
   locale: Locale;
-  roomId: string;
-  photos: PhotoFile[];
+  photos: { photo: PhotoFile; alt: string }[];
+  /** All photos the same size, instead of a large first one. */
+  even?: boolean;
 }
-const { locale, roomId, photos } = Astro.props;
+const { locale, photos, even = false } = Astro.props;
 const { rooms } = getText(locale);
 ---
 
 <!-- Without JavaScript each photo is a normal link to the large file. -->
-<div class="gallery">
-  {photos.map((photo, index) => (
-    <a href={photo.src} aria-label={`${rooms.enlarge}: ${rooms.photoAlt(roomId, index + 1)}`}>
-      <Photo photo={photo} alt={rooms.photoAlt(roomId, index + 1)} priority={index === 0} sizes="(max-width: 849px) 100vw, 60vw" />
+<div class:list={['gallery', { even }]}>
+  {photos.map(({ photo, alt }, index) => (
+    <a href={photo.src} aria-label={`${rooms.enlarge}: ${alt}`}>
+      <Photo photo={photo} alt={alt} priority={index === 0} sizes={even ? '(max-width: 849px) 50vw, 25vw' : '(max-width: 849px) 100vw, 60vw'} />
     </a>
   ))}
 </div>

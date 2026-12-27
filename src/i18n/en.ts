@@ -3,7 +3,7 @@ import type { Dictionary } from './lv';
 export const en: Dictionary = {
   languageName: 'English',
   skipToContent: 'Skip to content',
-  nav: { label: 'Main menu', rooms: 'Rooms', events: 'Events', legend: 'Legend', contact: 'Contact' },
+  nav: { label: 'Main menu', rooms: 'Rooms', interior: 'Interior', events: 'Events', legend: 'Legend', contact: 'Contact' },
   languageLabel: 'Language',
   book: 'Book on Booking.com',
   bookShort: 'Book',
@@ -112,6 +112,31 @@ export const en: Dictionary = {
     riverView: 'River view',
     streetView: 'Street view',
     courtyardView: 'Courtyard view',
+  },
+
+    interior: {
+    title: 'Interior',
+    description:
+      'Inside Boutique Hotel MaMa in Majori, Jūrmala: the stairs, the glass room on the roof, the flower ceiling and design details.',
+    heading: 'An interior with elegant irony',
+    photos: {
+      stairs: 'Wooden stairs, purple light and the MaMa letter M on the wall',
+      'flower-ceiling': 'A ceiling with a flower meadow and light bulbs',
+      hallway: 'A hallway with a floor-to-ceiling painting of Adam',
+      'glass-room': 'The glass room on the roof with a purple stool and a view of the pines',
+      apple: 'A silver sculpture with a red apple',
+      adam: 'A close-up of Adam from the painting',
+      perfume: 'A round lit mirror and a shelf with perfume and towels',
+      staircase: 'A spiral staircase and silver candlesticks behind glass',
+      orchid: 'A white orchid on a classical-style column',
+      doors: 'Doors with paintings of Eve and Adam',
+      plants: 'Green plants on glass shelves by the stairs',
+      eve: 'A painting of Eve behind a glass wall and wooden stairs',
+      roof: 'The glass room on the roof terrace',
+      drinks: 'Cocktails and daffodils on a table with an ornament',
+      handrail: 'A wooden handrail and glass shelves',
+      towels: 'White towels on a glass shelf',
+    },
   },
 
   events: {

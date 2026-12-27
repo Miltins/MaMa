@@ -135,6 +135,7 @@ img { display: block; max-width: 100%; }
   text-decoration-thickness: 2px;
   text-underline-offset: 0.45em;
 }
+.menu-button { display: none; }
 .languages { display: flex; gap: 0.25rem; font-size: 0.95rem; }
 .languages a { padding-inline: 0.4rem; }
 .site-header .button { padding: 0.6rem 1.1rem; }
@@ -324,14 +325,15 @@ input, select, textarea {
 }
 
 @media (max-width: 849px) {
-  html { scroll-padding-top: 1rem; }
-  .site-header { position: static; flex-wrap: wrap; padding-bottom: 0.2rem; }
+  .site-header { padding-block: 0.3rem; }
   .site-header .button { display: none; }
-  .main-nav { order: 1; width: 100%; justify-content: space-between; gap: 0.5rem; }
+  .menu-button { order: 1; display: grid; place-items: center; width: 3rem; height: 3rem; margin-right: -0.6rem; border: 0; background: none; color: var(--cream); cursor: pointer; }
+  .main-nav { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: 0.5rem clamp(1rem, 4vw, 3rem) 1rem; background: var(--night); border-block: 1px solid var(--line); }
+  .main-nav a { padding-block: 0.8rem; font: 500 1.6rem/1.2 var(--serif); }
+  .menu-button[aria-expanded='false'] + .main-nav { display: none; }
 }
 
 @media (max-width: 359px) {
-  .main-nav { font-size: 0.95rem; }
   h1 { font-size: 2.1rem; }
 }
 

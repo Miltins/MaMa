@@ -150,7 +150,7 @@ export const lv = {
     heading: 'Pasākumu telpas',
     intro:
       'Svētku zāle un lobijs ir pieejami kāzām, ģimenes svinībām un citiem privātiem pasākumiem.',
-    hallAlt: 'Svētku zālear klātiem galdiem, kristāla lustru un spoguļiem pie griestiem',
+    hallAlt: 'Svētku zāle ar klātiem galdiem, kristāla lustru un spoguļiem pie griestiem',
     lobbyAlt: 'Lobijs ar violetu dīvānu, pufiem un polsterētu sienu',
     applesAlt: 'Sarkani āboli uz sudraba statīviem un rozes pie lobija sienas',
     celebrationAlt: 'Svinībām klāts galds ar baloniem',

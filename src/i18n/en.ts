@@ -50,7 +50,7 @@ export const en: Dictionary = {
       { title: 'Roof terrace with a river view', text: 'A place for unhurried mornings, sunny afternoons and quiet evenings above the rooftops of Jūrmala. Open to hotel guests.' },
       { title: 'A wonderful location', text: '150 m from the pedestrian Jomas street, 600 m from the beach, close to the picturesque Lielupe river. 17 km from Riga Airport.' },
       { title: 'Transfer service', text: 'For your convenience, we offer transfers to and from the airport and to other destinations. Route, time and price are agreed in advance.' },
-      { title: 'Parking', text: 'Free street parking is available by the hotel. Parking spaces cannot be reserved in advance. Please note that the fee for driving into Jūrmala’s special regime zone is €5 per day.' },
+      { title: 'Arriving by car?', text: 'Jurmala has a €5 daily vehicle entrance fee. Free public street parking is available nearby, subject to availability. Reservations are not possible.' },
       { title: 'Non-smoking hotel', text: 'Smoking is not allowed anywhere inside the hotel, including the guest rooms.' },
     ],
     location: '150 m from Jomas street, 600 m from the beach, close to the Lielupe river.',

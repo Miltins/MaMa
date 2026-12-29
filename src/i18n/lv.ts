@@ -52,7 +52,7 @@ export const lv = {
       { title: 'Jumta terase ar skatu uz upi', text: 'Vieta nesteidzīgiem rītiem, saulainām pēcpusdienām un mierīgiem vakariem virs Jūrmalas jumtiem. Pieejama viesnīcas viesiem.' },
       { title: 'Lieliska atrašanās vieta', text: '150 m no Jomas gājēju ielas, 600 m no pludmales, netālu no gleznainās Lielupes. 17 km no lidostas „Rīga”.' },
       { title: 'Transfera pakalpojumi', text: 'Jūsu ērtībām piedāvājam transfērus no un uz lidostu, kā arī uz citiem galamērķiem, iepriekš vienojoties par maršrutu, laiku un cenu.' },
-      { title: 'Autostāvvieta', text: 'Pieejama bezmaksas autostāvvieta uz ielas pie viesnīcas. Autostāvvietu iepriekš rezervēt nav iespējams. Lūdzu, ņemiet vērā, ka iebraukšanas maksa Jūrmalas īpašā režīma zonā ir 5 € par dienu.' },
+      { title: 'Ierodaties ar auto?', text: 'Iebraukšanas maksa Jūrmalā ir 5 € dienā. Netālu uz ielas ir pieejamas bezmaksas publiskās autostāvvietas, ja tajā brīdī ir brīvas vietas. Rezervēt tās nav iespējams.' },
       { title: 'Nesmēķētāju viesnīca', text: 'Smēķēšana visās viesnīcas iekštelpās, tostarp viesu numuros, ir aizliegta.' },
     ],
     location: '150 m līdz Jomas ielai, 600 m līdz pludmalei, netālu no Lielupes.',

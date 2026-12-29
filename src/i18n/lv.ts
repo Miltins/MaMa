@@ -47,7 +47,7 @@ export const lv = {
   practical: {
     facts: [
       { title: 'À la carte brokastis 15 €', text: '8 gardi brokastu komplekti pēc izvēles, katru dienu no plkst. 9.00 līdz 12.00.' },
-      { title: 'Mājdzīvnieki', text: 'Laipni gaidīti, iepriekš informējot, bez papildu maksas.' },
+      { title: 'Mājdzīvnieki', text: 'Labi audzināti mājdzīvnieki gaidīti bez papildus maksas, taču par tiem obligāti jāinformē iepriekš, norādot mājdzīvnieka izmēru un citu svarīgu informāciju. Lūdzu, ņemiet vērā, ka mājdzīvniekus nedrīkst atstāt numurā vienus.' },
       { title: 'Pieejama patstāvīga reģistrēšanās', text: 'Ārpus recepcijas darba laika, iepriekš vienojoties un veicot priekšapmaksu.' },
       { title: 'Jumta terase ar skatu uz upi', text: 'Vieta nesteidzīgiem rītiem, saulainām pēcpusdienām un mierīgiem vakariem virs Jūrmalas jumtiem. Pieejama viesnīcas viesiem.' },
       { title: 'Lieliska atrašanās vieta', text: '150 m no Jomas gājēju ielas, 600 m no pludmales, netālu no gleznainās Lielupes. 17 km no lidostas „Rīga”.' },

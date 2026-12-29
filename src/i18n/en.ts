@@ -45,7 +45,7 @@ export const en: Dictionary = {
   practical: {
     facts: [
       { title: 'À la carte breakfast €15', text: '8 delicious breakfast sets to choose from, every day from 9:00 to 12:00.' },
-      { title: 'Pets', text: 'Welcome at no extra charge. Please let us know in advance.' },
+      { title: 'Pets', text: 'Well-behaved pets stay for free, however advance notification is mandatory, including your pet’s size etc. Please note that pets must not be left alone in the room.' },
       { title: 'Self check-in available', text: 'Outside reception hours, by prior arrangement and with prepayment.' },
       { title: 'Roof terrace with a river view', text: 'A place for unhurried mornings, sunny afternoons and quiet evenings above the rooftops of Jūrmala. Open to hotel guests.' },
       { title: 'A wonderful location', text: '150 m from the pedestrian Jomas street, 600 m from the beach, close to the picturesque Lielupe river. 17 km from Riga Airport.' },

@@ -18,7 +18,7 @@ const { form } = getText(Astro.props.locale).events;
     </select>
   </label>
   <label>{form.date}<input name="date" type="date" data-label={form.date} /></label>
-  <label>{form.guests}<input name="guests" type="number" min="1" inputmode="numeric" data-label={form.guests} /></label>
+  <label>{form.guests}<input name="guests" type="number" min="1" max="200" inputmode="numeric" data-label={form.guests} /></label>
   <label class="full">{form.message}<textarea name="message" rows="4" data-label={form.message}></textarea></label>
   <button class="button light full" type="submit">{form.submit}</button>
 </form>

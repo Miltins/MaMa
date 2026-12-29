@@ -35,6 +35,17 @@ const { form } = getText(Astro.props.locale).events;
     nameField.setCustomValidity(error);
   });
 
+  // Allow dates from today up to two years ahead. The browser shows the error for invalid dates.
+  const dateField = form?.querySelector<HTMLInputElement>('[name="date"]');
+  if (dateField) {
+    const firstDate = new Date();
+    const lastDate = new Date();
+    lastDate.setFullYear(lastDate.getFullYear() + 2);
+    // Date fields need the format 2026-12-31.
+    dateField.min = firstDate.toLocaleDateString('sv-SE');
+    dateField.max = lastDate.toLocaleDateString('sv-SE');
+  }
+
 
   form?.addEventListener('submit', (event) => {
     event.preventDefault();

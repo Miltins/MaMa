@@ -290,7 +290,6 @@ input, select, textarea {
 .contact-list button:hover { border-color: var(--amber); }
 
 .prose h2 { font-size: 1.8rem; margin: 2.25rem 0 0.5rem; }
-.draft { width: fit-content; padding: 0.7rem 1rem; background: var(--charcoal); }
 
 /* 5. Larger and smaller screens --------------------------------------- */
 @media (min-width: 600px) {

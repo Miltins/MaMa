@@ -190,7 +190,6 @@ export const en: Dictionary = {
   privacy: {
     title: 'Privacy and cookies',
     description: 'How the Boutique Hotel MaMa website handles personal data and cookies.',
-    draft: 'Draft. The hotel owner must review this text before launch.',
     sections: [
       { heading: 'Who is responsible', text: 'The operator of Boutique Hotel MaMa is responsible for the processing of personal data. Send questions about your data to the email address below.' },
       { heading: 'What we receive', text: 'If you call or write to us, we use what you tell us only to reply and to prepare your stay or event. The event form stores nothing: it only prepares a message in your own email app.' },

@@ -194,7 +194,6 @@ export const lv = {
   privacy: {
     title: 'Privātums un sīkdatnes',
     description: 'Kā viesnīcas MaMa mājaslapa apietas ar personas datiem un sīkdatnēm.',
-    draft: 'Melnraksts. Pirms publicēšanas šis teksts jāpārbauda viesnīcas īpašniekam.',
     sections: [
       { heading: 'Pārzinis', text: 'Par personas datu apstrādi atbild viesnīcas MaMa uzturētājs. Jautājumus par datiem sūtiet uz norādīto e-pastu.' },
       { heading: 'Kādus datus saņemam', text: 'Ja zvanāt vai rakstāt mums, izmantojam Jūsu norādīto informāciju tikai, lai atbildētu un sagatavotu Jūsu uzturēšanos vai pasākumu. Pasākuma veidlapa datus nesaglabā: tā tikai sagatavo vēstuli Jūsu e-pasta programmā.' },

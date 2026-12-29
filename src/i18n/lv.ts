@@ -5,7 +5,7 @@
 export const lv = {
   languageName: 'Latviešu',
   skipToContent: 'Pāriet uz saturu',
-  nav: { label: 'Galvenā izvēlne', rooms: 'Numuri', interior: 'Interjers', events: 'Pasākumi', legend: 'Leģenda', contact: 'Kontakti' },
+  nav: { label: 'Galvenā izvēlne', rooms: 'Numuri', gallery: 'Galerija', events: 'Pasākumi', legend: 'Leģenda', contact: 'Kontakti' },
   languageLabel: 'Valoda',
   book: 'Rezervēt Booking.com',
   bookShort: 'Rezervēt',
@@ -117,12 +117,12 @@ export const lv = {
     courtyardView: 'Skats uz sētu',
   },
 
-  interior: {
-    title: 'Interjers',
+  gallery: {
+    title: 'Galerija',
     description:
-      'Viesnīcas MaMa interjers Majoros, Jūrmalā: kāpnes, stikla istaba uz jumta, ziedu griesti un dizaina detaļas.',
-    heading: 'Interjers ar elegantu ironiju',
-    /** Photo descriptions. The names match public/images/site/interior-*.webp, in the order they appear. */
+      'Viesnīcas MaMa fotogalerija Majoros, Jūrmalā.',
+    heading: 'Galerija',
+    /** Photo descriptions. The names match public/images/site/gallery-*.webp, in the order they appear. */
     photos: {
       stairs: 'Koka kāpnes, violeta gaisma un MaMa burts M uz sienas',
       'flower-ceiling': 'Griesti ar ziedu pļavu un spuldzēm',

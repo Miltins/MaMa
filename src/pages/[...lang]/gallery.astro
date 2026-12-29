@@ -10,17 +10,17 @@ interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
-const { interior } = getText(locale);
-const photos = Object.entries(interior.photos).flatMap(([name, alt]) => {
+const { gallery } = getText(locale);
+const photos = Object.entries(gallery.photos).flatMap(([name, alt]) => {
   const photo = sitePhoto(`interior-${name}`);
   return photo ? [{ photo, alt }] : [];
 });
 ---
 
-<Base locale={locale} path="/interior/" title={interior.title} description={interior.description} image={photos[0]?.photo.src}>
+<Base locale={locale} path="/gallery/" title={gallery.title} description={gallery.description} image={photos[0]?.photo.src}>
   <section class="page-head damask">
     <div class="wrap">
-      <h1>{interior.heading}</h1>
+      <h1>{gallery.heading}</h1>
     </div>
   </section>
   <section class="band wrap">

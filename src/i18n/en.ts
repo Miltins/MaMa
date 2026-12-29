@@ -3,7 +3,7 @@ import type { Dictionary } from './lv';
 export const en: Dictionary = {
   languageName: 'English',
   skipToContent: 'Skip to content',
-  nav: { label: 'Main menu', rooms: 'Rooms', interior: 'Interior', events: 'Events', legend: 'Legend', contact: 'Contact' },
+  nav: { label: 'Main menu', rooms: 'Rooms', gallery: 'Gallery', events: 'Events', legend: 'Legend', contact: 'Contact' },
   languageLabel: 'Language',
   book: 'Book on Booking.com',
   bookShort: 'Book',
@@ -114,11 +114,11 @@ export const en: Dictionary = {
     courtyardView: 'Courtyard view',
   },
 
-    interior: {
-    title: 'Interior',
+    gallery: {
+    title: 'Gallery',
     description:
-      'Inside Boutique Hotel MaMa in Majori, Jūrmala: the stairs, the glass room on the roof, the flower ceiling and design details.',
-    heading: 'An interior with elegant irony',
+      'The photo gallery of Boutique Hotel MaMa in Majori, Jūrmala.',
+    heading: 'Gallery',
     photos: {
       stairs: 'Wooden stairs, purple light and the MaMa letter M on the wall',
       'flower-ceiling': 'A ceiling with a flower meadow and light bulbs',

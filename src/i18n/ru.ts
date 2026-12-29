@@ -3,7 +3,7 @@ import type { Dictionary } from './lv';
 export const ru: Dictionary = {
   languageName: 'Русский',
   skipToContent: 'Перейти к содержанию',
-  nav: { label: 'Главное меню', rooms: 'Номера', interior: 'Интерьер', events: 'События', legend: 'Легенда', contact: 'Контакты' },
+  nav: { label: 'Главное меню', rooms: 'Номера', gallery: 'Галерея', events: 'События', legend: 'Легенда', contact: 'Контакты' },
   languageLabel: 'Язык',
   book: 'Забронировать на Booking.com',
   bookShort: 'Бронировать',
@@ -114,11 +114,11 @@ export const ru: Dictionary = {
     courtyardView: 'Вид во двор',
   },
 
-    interior: {
-    title: 'Интерьер',
+    gallery: {
+    title: 'Галерея',
     description:
-      'Интерьер бутик-отеля MaMa в Майори, Юрмала: лестницы, стеклянная комната на крыше, цветочный потолок и детали дизайна.',
-    heading: 'Интерьер с элегантной иронией',
+      'Фотогалерея бутик-отеля MaMa в Майори, Юрмала.',
+    heading: 'Галерея',
     photos: {
       stairs: 'Деревянная лестница, фиолетовый свет и буква M на стене',
       'flower-ceiling': 'Потолок с цветочным лугом и лампочками',

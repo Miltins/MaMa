@@ -170,7 +170,7 @@ export const lv = {
       nameInvalid: 'Nederīgs vārds. Lūdzu, ievadiet savu vārdu.',
       type: 'Pasākuma veids',
       chooseType: 'Izvēlieties',
-      types: ['Kāzas', 'Ģimenes svinības', 'Vakariņas', 'Sanāksme', 'Cits'],
+      types: ['Kāzas', 'Dzimšanas diena', 'Ģimenes svinības', 'Vakariņas', 'Seminārs', 'Sanāksme', 'Cits'],
       date: 'Vēlamais datums',
       guests: 'Viesu skaits',
       message: 'Jūsu iecere',

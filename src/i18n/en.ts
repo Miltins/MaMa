@@ -166,7 +166,7 @@ export const en: Dictionary = {
       nameInvalid: 'Invalid name. Please enter your name.',
       type: 'Type of event',
       chooseType: 'Select',
-      types: ['Wedding', 'Family celebration', 'Dinner', 'Meeting', 'Other'],
+      types: ['Wedding', 'Birthday', 'Family celebration', 'Dinner', 'Seminar', 'Meeting', 'Other'],
       date: 'Preferred date',
       guests: 'Number of guests',
       message: 'Your plans',

@@ -198,7 +198,7 @@ export const lv = {
       { heading: 'Pārzinis', text: 'Par personas datu apstrādi atbild viesnīcas MaMa uzturētājs. Jautājumus par datiem sūtiet uz norādīto e-pastu.' },
       { heading: 'Kādus datus saņemam', text: 'Ja zvanāt vai rakstāt mums, izmantojam Jūsu norādīto informāciju tikai, lai atbildētu un sagatavotu Jūsu uzturēšanos vai pasākumu. Pasākuma veidlapa datus nesaglabā: tā tikai sagatavo vēstuli Jūsu e-pasta programmā.' },
       { heading: 'Rezervācijas', text: 'Rezervācijas notiek Booking.com, un tur ir spēkā Booking.com privātuma noteikumi.' },
-      { heading: 'Sīkdatnes', text: 'Šī mājaslapa neizmanto analītikas vai reklāmas sīkdatnes. Mitināšanas pakalpojumu sniedzējs Cloudflare var apstrādāt tehniskos datus, piemēram, IP adresi, lai lapa darbotos droši.' },
+      { heading: 'Sīkdatnes un statistika', text: 'Šī mājaslapa neizmanto analītikas vai reklāmas sīkdatnes. Apmeklējuma statistikai izmantojam Cloudflare Web Analytics. Tas var ielādēt nelielu skriptu, kas mēra lapu skatījumus un ielādes ātrumu, bet neizmanto sīkdatnes un neizseko atsevišķus apmeklētājus. Mitināšanas pakalpojumu sniedzējs Cloudflare var apstrādāt arī tehniskos datus, piemēram, IP adresi, lai lapa darbotos droši.' },
       { heading: 'Jūsu tiesības', text: 'Jums ir tiesības piekļūt saviem datiem, tos labot, dzēst vai iebilst pret to apstrādi, kā arī iesniegt sūdzību Datu valsts inspekcijā.' },
     ],
   },

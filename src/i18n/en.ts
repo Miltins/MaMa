@@ -194,7 +194,7 @@ export const en: Dictionary = {
       { heading: 'Who is responsible', text: 'The operator of Boutique Hotel MaMa is responsible for the processing of personal data. Send questions about your data to the email address below.' },
       { heading: 'What we receive', text: 'If you call or write to us, we use what you tell us only to reply and to prepare your stay or event. The event form stores nothing: it only prepares a message in your own email app.' },
       { heading: 'Bookings', text: 'Bookings are made on Booking.com, where the Booking.com privacy policy applies.' },
-      { heading: 'Cookies', text: 'This website uses no analytics or advertising cookies. Our hosting provider, Cloudflare, may process technical data such as your IP address to keep the site secure.' },
+      { heading: 'Cookies and statistics', text: 'This website uses no analytics or advertising cookies. For visitor statistics we use Cloudflare Web Analytics. It may load a small script that measures page views and loading speed, but it uses no cookies and does not track individual visitors. Our hosting provider, Cloudflare, may also process technical data such as your IP address to keep the site secure.' },
       { heading: 'Your rights', text: 'You may access, correct or delete your data, or object to its use, and you may complain to the Data State Inspectorate of Latvia (Datu valsts inspekcija).' },
     ],
   },

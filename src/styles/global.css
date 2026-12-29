@@ -244,7 +244,7 @@ address a { display: block; width: fit-content; padding-block: 0.3rem; }
 
 .two-spaces { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .two-spaces figure { margin: 0; }
-.two-spaces img { aspect-ratio: 3 / 4; }
+.two-spaces img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 .facts-grid { display: grid; gap: 1.75rem clamp(2rem, 6vw, 5.5rem); margin: 2rem 0 3rem; }
 .facts-grid dd { margin: 0.25rem 0 0; }
 .photos-first .two-spaces img { aspect-ratio: 4 / 3; }

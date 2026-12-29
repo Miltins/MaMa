@@ -167,6 +167,7 @@ export const lv = {
       intro: 'Aizpildiet laukus, un Jūsu e-pasta programmā atvērsies gatava vēstule. Šī lapa neko nesaglabā.',
       name: 'Vārds',
       nameTooLong: 'Vārds ir par garu.',
+      nameInvalid: 'Nederīgs vārds. Lūdzu, ievadiet savu vārdu.',
       type: 'Pasākuma veids',
       types: ['Kāzas', 'Ģimenes svinības', 'Vakariņas', 'Sanāksme', 'Cits'],
       date: 'Vēlamais datums',

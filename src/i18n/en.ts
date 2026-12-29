@@ -163,6 +163,7 @@ export const en: Dictionary = {
       intro: 'Fill in the fields and a ready-made message opens in your email app. This page does not store anything.',
       name: 'Name',
       nameTooLong: 'The name is too long.',
+      nameInvalid: 'Invalid name. Please enter your name.',
       type: 'Type of event',
       types: ['Wedding', 'Family celebration', 'Dinner', 'Meeting', 'Other'],
       date: 'Preferred date',

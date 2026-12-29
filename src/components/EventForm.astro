@@ -12,7 +12,10 @@ const { form } = getText(Astro.props.locale).events;
 <form id="event-form" data-email={site.email} data-subject={form.subject}>
   <label>{form.name}<input name="name" autocomplete="name" required data-label={form.name} data-too-long={form.nameTooLong} data-invalid={form.nameInvalid} /></label>
   <label>{form.type}
-    <select name="type" data-label={form.type}>{form.types.map((type) => <option>{type}</option>)}</select>
+    <select name="type" required data-label={form.type}>
+    <option value="" disabled selected>{form.chooseType}</option>
+    {form.types.map((type) => <option>{type}</option>)}
+    </select>
   </label>
   <label>{form.date}<input name="date" type="date" data-label={form.date} /></label>
   <label>{form.guests}<input name="guests" type="number" min="1" inputmode="numeric" data-label={form.guests} /></label>

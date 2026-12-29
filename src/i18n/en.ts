@@ -165,6 +165,7 @@ export const en: Dictionary = {
       nameTooLong: 'The name is too long.',
       nameInvalid: 'Invalid name. Please enter your name.',
       type: 'Type of event',
+      chooseType: 'Select',
       types: ['Wedding', 'Family celebration', 'Dinner', 'Meeting', 'Other'],
       date: 'Preferred date',
       guests: 'Number of guests',

@@ -169,6 +169,7 @@ export const lv = {
       nameTooLong: 'Vārds ir par garu.',
       nameInvalid: 'Nederīgs vārds. Lūdzu, ievadiet savu vārdu.',
       type: 'Pasākuma veids',
+      chooseType: 'Izvēlieties',
       types: ['Kāzas', 'Ģimenes svinības', 'Vakariņas', 'Sanāksme', 'Cits'],
       date: 'Vēlamais datums',
       guests: 'Viesu skaits',

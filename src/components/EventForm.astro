@@ -10,7 +10,7 @@ const { form } = getText(Astro.props.locale).events;
 
 <!-- No server needed: the script turns the fields into an email in the visitor's own mail app. -->
 <form id="event-form" data-email={site.email} data-subject={form.subject}>
-  <label>{form.name}<input name="name" autocomplete="name" required data-label={form.name} /></label>
+  <label>{form.name}<input name="name" autocomplete="name" required data-label={form.name} data-too-long={form.nameTooLong} /></label>
   <label>{form.type}
     <select name="type" data-label={form.type}>{form.types.map((type) => <option>{type}</option>)}</select>
   </label>
@@ -23,6 +23,15 @@ const { form } = getText(Astro.props.locale).events;
 
 <script>
   const form = document.querySelector<HTMLFormElement>('#event-form');
+
+  // The browser shows this error and blocks the submit when the name is too long.
+  const maxNameLength = 50;
+  const nameField = form?.querySelector<HTMLInputElement>('[name="name"]');
+  nameField?.addEventListener('input', () => {
+    const tooLong = nameField.value.trim().length > maxNameLength;
+    nameField.setCustomValidity(tooLong ? nameField.dataset.tooLong ?? '' : '');
+  });
+
 
   form?.addEventListener('submit', (event) => {
     event.preventDefault();

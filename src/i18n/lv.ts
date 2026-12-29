@@ -166,6 +166,7 @@ export const lv = {
       heading: 'Pieprasīt telpas pasākumam',
       intro: 'Aizpildiet laukus, un Jūsu e-pasta programmā atvērsies gatava vēstule. Šī lapa neko nesaglabā.',
       name: 'Vārds',
+      nameTooLong: 'Vārds ir par garu.',
       type: 'Pasākuma veids',
       types: ['Kāzas', 'Ģimenes svinības', 'Vakariņas', 'Sanāksme', 'Cits'],
       date: 'Vēlamais datums',

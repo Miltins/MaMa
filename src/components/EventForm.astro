@@ -19,7 +19,7 @@ const { form } = getText(Astro.props.locale).events;
   </label>
   <label>{form.date}<input name="date" type="date" data-label={form.date} /></label>
   <label>{form.guests}<input name="guests" type="number" min="1" max="200" inputmode="numeric" data-label={form.guests} /></label>
-  <label class="full">{form.message}<textarea name="message" rows="4" data-label={form.message}></textarea></label>
+  <label class="full">{form.message}<textarea name="message" rows="4" maxlength="1000" data-label={form.message}></textarea></label>
   <button class="button light full" type="submit">{form.submit}</button>
 </form>
 <p>{form.alternative} <a href={phoneUrl}>{site.phone}</a>, <a href={`mailto:${site.email}`}>{site.email}</a></p>
